@@ -13,9 +13,9 @@ export function middleware(request: NextRequest) {
     return response;
   }
   const headers = new Headers(request.headers);
-  headers.set('x-portfolio-locale', root ? 'es' : 'en');
+  headers.set('x-portfolio-locale', request.nextUrl.pathname.startsWith('/en') ? 'en' : 'es');
   const response = NextResponse.next({ request: { headers } });
   if (root) response.headers.append('Vary', 'Accept-Language');
   return response;
 }
-export const config = { matcher: ['/', '/en'] };
+export const config = { matcher: ['/', '/en', '/proyectos/:path*', '/en/projects/:path*'] };

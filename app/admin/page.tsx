@@ -2,6 +2,9 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { gql } from '@/lib/gql';
+import ProjectArticleFields from '@/components/admin/ProjectArticleFields';
+import { parseProjectArticle } from '@/lib/project-article';
+import type { Project } from '@/lib/types';
 import { motion } from 'framer-motion';
 import { Plus, Pencil, Trash2, Save, X, LogOut, Rocket, MessageSquare, Check, Ban, Calendar, Globe, Monitor, Apple, Terminal, ShoppingBag, Link, Play, Upload, ImageIcon, AlertTriangle, Loader2, Mail, Star, Eye, Smartphone } from 'lucide-react';
 
@@ -108,8 +111,8 @@ const blank: Form = {
 
 export default function Admin() {
   const router = useRouter();
-  const [list, setList] = useState<any[]>([]);
-  const [enList, setEnList] = useState<any[]>([]);
+  const [list, setList] = useState<Project[]>([]);
+  const [enList, setEnList] = useState<Project[]>([]);
   const [editing, setEditing] = useState<Form | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -191,8 +194,8 @@ export default function Admin() {
     }
   }
 
-  function startEdit(p: any) {
-    const enProject = enList.find((x: any) => x.id === p.id);
+  function startEdit(p: Project) {
+    const enProject = enList.find((x) => x.id === p.id);
     setEditing({
       id: p.id, slug: p.slug, color: p.color, order: p.order, featured: p.featured,
       visible: p.visible, isMobile: p.isMobile, year: p.year, thumbnail: p.thumbnail,
@@ -201,9 +204,12 @@ export default function Admin() {
       nameEn: enProject?.i18n?.name || '', taglineEn: enProject?.i18n?.tagline || '', descEn: enProject?.i18n?.description || '', longEn: enProject?.i18n?.longDescription || '',
       web: p.links?.web || '', playStore: p.links?.playStore || '', appStore: p.links?.appStore || '',
       windows: p.links?.windows || '', macOS: p.links?.macOS || '', linux: p.links?.linux || '', msStore: p.links?.msStore || '',
-      repos: (p.repos || []).map((r: any) => ({ type: r.type, url: r.url, label: r.label || '', isPublic: r.isPublic })),
+      repos: (p.repos || []).map((r) => ({ type: r.type, url: r.url, label: r.label || '', isPublic: r.isPublic })),
     });
   }
+
+  const savedProject = list.find(({ id }) => id === editing?.id);
+  const savedEnglish = enList.find(({ id }) => id === editing?.id);
 
   async function save() {
     if (!editing) return;
@@ -247,7 +253,7 @@ export default function Admin() {
       tech: editing.tech.split(',').map((t) => t.trim()).filter(Boolean),
       i18n: {
         es: { name: nameEs || nameEn, tagline: editing.taglineEs, description: editing.descEs, longDescription: editing.longEs },
-        en: { name: nameEn || nameEs, tagline: editing.taglineEn || editing.taglineEs, description: editing.descEn || editing.descEs, longDescription: editing.longEn || editing.longEs },
+        en: { name: nameEn || nameEs, tagline: editing.taglineEn || editing.taglineEs, description: editing.descEn || editing.descEs, longDescription: editing.longEn },
       },
       links: {
         web: editing.web || undefined,
@@ -259,7 +265,6 @@ export default function Admin() {
         msStore: editing.msStore || undefined,
       },
       repos: editing.repos.filter((r) => r.url),
-      screenshots: [],
     };
     try {
       if (editing.id) await gql().request(UPDATE, { input: { id: editing.id, ...input } });
@@ -376,6 +381,7 @@ export default function Admin() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-semibold truncate text-sm sm:text-base">{p.i18n?.name || p.slug}</span>
                     {p.featured && <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border border-amber-400 text-amber-400"><Star size={12} aria-hidden="true" /></span>}
+                    {p.visible && parseProjectArticle(p.i18n.longDescription) && <span className="text-xs text-emerald-300">Artículo publicado</span>}
                     {!p.visible && <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border border-slate-500 text-slate-400">HIDDEN</span>}
                   </div>
                   <div className="text-[11px] sm:text-xs text-slate-500 font-mono truncate">{p.slug} · order {p.order} {p.year ? `· ${p.year}` : ''}</div>
@@ -543,15 +549,15 @@ export default function Admin() {
       {editing && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
           <div
-            data-modal-scroll
-            className="bg-slate-950 border border-white/10 rounded-t-2xl sm:rounded-2xl max-w-3xl w-full p-5 sm:p-6 max-h-[95svh] sm:max-h-[90vh] overflow-y-auto scrollbar-thin safe-x"
+            className="flex max-h-[95svh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-white/10 bg-slate-950 sm:max-h-[90vh] sm:rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 -mt-5 sm:-mt-6 -mx-5 sm:-mx-6 px-5 sm:px-6 py-4 mb-5 bg-slate-950 border-b border-white/5 flex items-center justify-between z-10">
+            <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4 sm:px-6">
               <h2 className="text-lg sm:text-xl font-bold">{editing.id ? 'Editar' : 'Nuevo proyecto'}</h2>
               <button onClick={() => { setEditing(null); setFormError(null); }} className="p-2 hover:bg-white/10 rounded" aria-label="Close"><X size={18} /></button>
             </div>
 
+            <div data-modal-scroll className="min-h-0 overflow-y-auto px-5 py-5 scrollbar-thin safe-x sm:px-6">
             {formError && (
               <div className="mb-4 p-3 sm:p-4 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-200 flex items-start gap-3">
                 <AlertTriangle size={18} className="flex-shrink-0 mt-0.5 text-rose-400" />
@@ -659,6 +665,15 @@ export default function Admin() {
                 </div>
               </div>
             </div>
+
+            <ProjectArticleFields
+              visible={editing.visible}
+              savedSlug={savedProject?.visible ? savedProject.slug : undefined}
+              fields={[
+                { locale: 'es', value: editing.longEs, onChange: (longEs) => setEditing({ ...editing, longEs }), published: Boolean(parseProjectArticle(savedProject?.i18n.longDescription)) },
+                { locale: 'en', value: editing.longEn, onChange: (longEn) => setEditing({ ...editing, longEn }), published: Boolean(parseProjectArticle(savedEnglish?.i18n.longDescription)) },
+              ]}
+            />
 
             {/* Download Links & Platforms Grid */}
             <div className="mb-5 bg-white/5 p-4 rounded-xl border border-white/5">
@@ -817,6 +832,7 @@ export default function Admin() {
             >
               <Save size={18} /> {saving ? 'Guardando…' : 'Guardar Proyecto'}
             </button>
+            </div>
           </div>
         </div>
       )}

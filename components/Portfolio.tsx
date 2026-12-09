@@ -34,7 +34,7 @@ export default async function Portfolio({ locale }: { locale: "es" | "en" }) {
             <span className="work-count">({String(projects.length).padStart(2, '0')}) / {new Date().getFullYear()}</span>
           </div>
           <div className="project-list">
-            {projects.map((p, i) => <ProjectCard key={p.id} project={p} dict={dict} index={i} />)}
+            {projects.map((p, i) => <ProjectCard key={p.id} project={p} dict={dict} index={i} locale={locale} />)}
           </div>
         </section>
       )}

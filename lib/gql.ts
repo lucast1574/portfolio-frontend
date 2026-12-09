@@ -15,9 +15,8 @@ export const gql = (token?: string) =>
     headers: token ? { Authorization: `Bearer ${token}` } : undefined,
   });
 
-export const PROJECTS_QUERY = `
-  query Projects($locale: String!) {
-    projects(locale: $locale, includeHidden: false) {
+const PROJECT_FIELDS = `
+  fragment PortfolioProject on ProjectType {
       id slug order featured color
       i18n { name tagline description longDescription }
       repos { type url label isPublic }
@@ -25,8 +24,21 @@ export const PROJECTS_QUERY = `
       isMobile tech
       screenshots { url caption }
       thumbnail year visible
-    }
   }
+`;
+
+export const PROJECTS_QUERY = `
+  query Projects($locale: String!) {
+    projects(locale: $locale, includeHidden: false) { ...PortfolioProject }
+  }
+  ${PROJECT_FIELDS}
+`;
+
+export const PROJECT_QUERY = `
+  query Project($slug: String!, $locale: String!) {
+    project(idOrSlug: $slug, locale: $locale) { ...PortfolioProject }
+  }
+  ${PROJECT_FIELDS}
 `;
 
 export const SITE_QUERY = `

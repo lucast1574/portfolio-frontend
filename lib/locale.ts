@@ -10,7 +10,7 @@ export const t = (locale: 'es' | 'en', key: keyof typeof messages.en): string =>
 };
 
 export type Dict = {
-  role: string; selected: string; projects: string; viewSite: string;
+  role: string; selected: string; projects: string; viewSite: string; readProject: string;
   viewRepo: string; download: string; technologies: string; backToTop: string;
   rights: string; scroll: string; connect: string; repos: string;
   web: string; playStore: string; appStore: string;
@@ -24,6 +24,7 @@ export const messages: { en: Dict; es: Dict } = {
     selected: 'Selected work',
     projects: 'Projects',
     viewSite: 'Visit site',
+    readProject: 'Read about the project',
     viewRepo: 'Source code',
     download: 'Download',
     technologies: 'Stack',
@@ -46,6 +47,7 @@ export const messages: { en: Dict; es: Dict } = {
     selected: 'Trabajo seleccionado',
     projects: 'Proyectos',
     viewSite: 'Visitar sitio',
+    readProject: 'Leer sobre el proyecto',
     viewRepo: 'Código fuente',
     download: 'Descargar',
     technologies: 'Stack',
