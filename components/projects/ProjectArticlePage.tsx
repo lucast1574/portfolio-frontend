@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowDown } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import ProjectLinks from '@/components/ProjectLinks';
+import ProjectLinks, { ProjectPrimaryLink } from '@/components/ProjectLinks';
 import ProjectLogo from '@/components/ProjectLogo';
 import { messages } from '@/lib/locale';
 import { projectArticlePath, type ProjectLocale } from '@/lib/project-article';
@@ -47,6 +47,7 @@ export async function ProjectArticlePage({ slug, locale }: { slug: string; local
 
   const { project, article, otherLocale } = entry;
   const spanish = locale === 'es';
+  const dict = messages[locale];
   const home = spanish ? '/' : '/en';
   const url = ORIGIN + projectArticlePath(locale, slug);
   const title = article.title;
@@ -83,7 +84,9 @@ export async function ProjectArticlePage({ slug, locale }: { slug: string; local
           <h1>{title}</h1>
           <div className={styles.intro}>
             <p>{article.summary}</p>
-            {hasLinks && <a href="#enlaces">{spanish ? 'Enlaces del proyecto' : 'Project links'}<ArrowDown size={18} aria-hidden="true" /></a>}
+            {project.links.web
+              ? <ProjectPrimaryLink project={project} dict={dict} />
+              : hasLinks && <a href="#enlaces">{spanish ? 'Enlaces del proyecto' : 'Project links'}<ArrowDown size={18} aria-hidden="true" /></a>}
           </div>
           <p className={styles.byline}>
             {spanish ? 'Por' : 'By'} <a href={home + '#about'}>Lucas Santillan</a>
@@ -113,7 +116,7 @@ export async function ProjectArticlePage({ slug, locale }: { slug: string; local
         </div>}
         {hasLinks && <section className={styles.links} id="enlaces">
           <h2>{spanish ? 'Explora el proyecto' : 'Explore the project'}</h2>
-          <ProjectLinks project={project} dict={messages[locale]} />
+          <ProjectLinks project={project} dict={dict} />
         </section>}
       </article>
       <footer className={styles.footer}><a href={home + '#work'}><ArrowLeft size={18} aria-hidden="true" />{spanish ? 'Volver al portafolio' : 'Back to the portfolio'}</a></footer>

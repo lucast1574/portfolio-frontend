@@ -1,16 +1,33 @@
-import { ArrowUpRight, Github, Globe2, Apple, MonitorDown, Terminal, ShoppingBag } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Github, Globe2, Apple, MonitorDown, Terminal, ShoppingBag } from 'lucide-react';
 import StoreLink from '@/components/StoreLink';
 import type { Project } from '@/lib/types';
 import type { Dict } from '@/lib/locale';
 
-export default function ProjectLinks({ project, dict }: { project: Project; dict: Dict }) {
+type ProjectLinkProps = {
+  project: Project;
+  dict: Dict;
+  articlePath?: string;
+};
+
+export function ProjectPrimaryLink({ project, dict, articlePath }: ProjectLinkProps) {
+  const href = articlePath ?? project.links?.web;
+  if (!href) return null;
+
+  const label = articlePath ? dict.readProject : project.slug === 'leasy-ops' ? 'Backoffice' : dict.viewSite;
+  const Icon = articlePath ? BookOpen : Globe2;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="project-link project-link-primary">
+      <Icon size={17} aria-hidden="true" /> {label} <ArrowUpRight size={16} aria-hidden="true" />
+    </a>
+  );
+}
+
+export default function ProjectLinks({ project, dict, articlePath }: ProjectLinkProps) {
   const publicRepos = project.repos?.filter((repo) => repo.isPublic) || [];
   return (
     <>
       <div className="project-links">
-        {project.links?.web && <a href={project.links.web} target="_blank" rel="noreferrer" className="project-link project-link-primary">
-          <Globe2 size={17} /> {project.slug === 'leasy-ops' ? 'Backoffice' : dict.viewSite} <ArrowUpRight size={16} />
-        </a>}
+        <ProjectPrimaryLink project={project} dict={dict} articlePath={articlePath} />
         {project.links?.playStore && <StoreLink href={project.links.playStore} platform="android" />}
         {project.links?.appStore && <StoreLink href={project.links.appStore} platform="ios" />}
         {project.links?.windows && <a href={project.links.windows} target="_blank" rel="noreferrer" className="project-link project-link-outline">

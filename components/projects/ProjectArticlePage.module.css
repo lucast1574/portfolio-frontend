@@ -15,6 +15,9 @@
 .intro { justify-content: space-between; align-items: end; }
 .intro p { max-width: 48ch; margin: 0; color: #d4dfdf; font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.5; text-wrap: pretty; }
 .intro a { margin-inline-start: auto; padding-inline: 14px; border-radius: 3px; color: var(--project-readable-accent); background: var(--panel); }
+.intro :global(.project-link-primary) { color: var(--bg); background: var(--project-readable-accent); }
+.intro :global(.project-link-primary):hover,
+.intro :global(.project-link-primary):focus-visible { background: var(--text); }
 .byline { margin: 28px 0 0; column-gap: 8px; color: var(--muted); font-size: .9375rem; }
 .byline a { color: var(--text); }
 .byline span { margin-left: 12px; padding-left: 16px; border-left: 1px solid var(--line); }

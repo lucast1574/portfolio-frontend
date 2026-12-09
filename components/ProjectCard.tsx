@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, type MotionStyle } from 'framer-motion';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import ProjectLinks from './ProjectLinks';
 import ProjectLogo from './ProjectLogo';
 import { parseProjectArticle, projectArticlePath, type ProjectLocale } from '@/lib/project-article';
@@ -13,9 +13,8 @@ export default function ProjectCard({ project, dict, index, locale }: { project:
   const style = { '--project-accent': color } as MotionStyle;
   const isGameServerExperiment = project.slug === 'game-server-experiments';
   const articlePath = parseProjectArticle(project.i18n.longDescription) ? projectArticlePath(locale, project.slug) : undefined;
-  const href = articlePath ?? project.links?.web;
+  const href = project.links?.web;
   const VisualTag = href ? 'a' : 'div';
-  const VisualArrow = articlePath ? ArrowRight : ArrowUpRight;
 
   return (
     <motion.article
@@ -29,14 +28,14 @@ export default function ProjectCard({ project, dict, index, locale }: { project:
       <VisualTag
         className="project-visual"
         href={href || undefined}
-        target={!articlePath && href ? '_blank' : undefined}
-        rel={!articlePath && href ? 'noopener noreferrer' : undefined}
-        aria-label={href ? `${articlePath ? dict.readProject : dict.viewSite}: ${project.i18n.name}` : undefined}
+        target={href ? '_blank' : undefined}
+        rel={href ? 'noopener noreferrer' : undefined}
+        aria-label={href ? `${dict.viewSite}: ${project.i18n.name}` : undefined}
       >
         <div className="project-visual-grid" aria-hidden="true" />
         <span className="project-visual-index">{String(index + 1).padStart(2, '0')} / {project.year || (isGameServerExperiment ? 'LAB' : project.isMobile ? 'APP' : 'WEB')}</span>
         <ProjectLogo slug={project.slug} name={project.i18n.name} thumbnail={project.thumbnail} locale={locale} />
-        <span className="project-visual-corner" aria-hidden="true"><VisualArrow size={25} strokeWidth={1.4} /></span>
+        <span className="project-visual-corner" aria-hidden="true"><ArrowUpRight size={25} strokeWidth={1.4} /></span>
       </VisualTag>
 
       <div className="project-copy">
@@ -46,7 +45,7 @@ export default function ProjectCard({ project, dict, index, locale }: { project:
         {project.i18n.description && <p className="project-description">{project.i18n.description}</p>}
         {project.tech?.length > 0 && <div className="project-tech">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>}
 
-        <ProjectLinks project={project} dict={dict} />
+        <ProjectLinks project={project} dict={dict} articlePath={articlePath} />
       </div>
     </motion.article>
   );
