@@ -3,15 +3,12 @@
 import { motion, type MotionStyle } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import ProjectLinks from './ProjectLinks';
+import ProjectLogo from './ProjectLogo';
 import { parseProjectArticle, projectArticlePath, type ProjectLocale } from '@/lib/project-article';
-import { useState } from 'react';
 import type { Project } from '@/lib/types';
 import type { Dict } from '@/lib/locale';
 
 export default function ProjectCard({ project, dict, index, locale }: { project: Project; dict: Dict; index: number; locale: ProjectLocale }) {
-  const [failedImages, setFailedImages] = useState<string[]>([]);
-  const bundledLogo = project.slug === 'vidrios-veca' ? '/projects/vidrios-veca.svg' : undefined;
-  const thumbnail = [project.thumbnail, bundledLogo].find((url) => url && !failedImages.includes(url));
   const color = project.color || '#a9f04d';
   const style = { '--project-accent': color } as MotionStyle;
   const isGameServerExperiment = project.slug === 'game-server-experiments';
@@ -38,12 +35,7 @@ export default function ProjectCard({ project, dict, index, locale }: { project:
       >
         <div className="project-visual-grid" aria-hidden="true" />
         <span className="project-visual-index">{String(index + 1).padStart(2, '0')} / {project.year || (isGameServerExperiment ? 'LAB' : project.isMobile ? 'APP' : 'WEB')}</span>
-        {thumbnail ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={thumbnail} className="project-image" src={thumbnail} alt={`${project.i18n.name} logo`} loading="lazy" decoding="async" onError={() => setFailedImages((failed) => [...failed, thumbnail])} />
-        ) : (
-          <span className="project-fallback" aria-hidden="true">{project.i18n.name?.slice(0, 2).toUpperCase()}</span>
-        )}
+        <ProjectLogo slug={project.slug} name={project.i18n.name} thumbnail={project.thumbnail} locale={locale} />
         <span className="project-visual-corner" aria-hidden="true"><VisualArrow size={25} strokeWidth={1.4} /></span>
       </VisualTag>
 

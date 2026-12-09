@@ -19,13 +19,30 @@
 .byline a { color: var(--text); }
 .byline span { margin-left: 12px; padding-left: 16px; border-left: 1px solid var(--line); }
 
-.reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 230px); align-items: start; gap: clamp(32px, 7vw, 96px); margin: clamp(32px, 6vw, 76px) 0; }
-.body { max-width: 68ch; }
+.reading {
+  display: grid;
+  grid-template: "body logo" auto "body stack" 1fr / minmax(0, 1fr) minmax(160px, 230px);
+  align-items: start;
+  gap: 28px clamp(32px, 7vw, 96px);
+  margin: clamp(32px, 6vw, 76px) 0;
+}
+.logo {
+  grid-area: logo;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  border-radius: 5px;
+  background: var(--panel);
+}
+.logo :global(.project-image) { width: 72%; height: 62%; max-width: none; max-height: none; filter: none; }
+.logo :global(.project-fallback) { font-size: 3rem; letter-spacing: -.07em; }
+.body { grid-area: body; max-width: 68ch; }
 .body h2, .links h2 { margin: 0 0 14px; font-size: clamp(1.45rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
 .body p { margin: 0 0 16px; color: #c9d2d5; font-size: clamp(1.0625rem, 1.6vw, 1.1875rem); line-height: 1.72; text-wrap: pretty; white-space: pre-line; }
 .body p + h2 { margin-top: 36px; }
 .body p:last-child { margin-bottom: 0; }
-.stack { border-top: 2px solid var(--project-readable-accent); padding-top: 18px; font-size: .9375rem; }
+.stack { grid-area: stack; border-top: 2px solid var(--project-readable-accent); padding-top: 18px; font-size: .9375rem; }
 .stack h2 { margin: 0 0 10px; font-size: 1rem; font-weight: 700; }
 .stack ul { display: grid; margin: 0; padding: 0; list-style: none; }
 .stack li { padding: 8px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
@@ -41,7 +58,8 @@
 .footer { margin-top: 24px; }
 @media (max-width: 720px) {
   .intro a { margin-inline-start: 0; }
-  .reading { grid-template-columns: 1fr; }
+  .reading { grid-template: "logo" auto "body" auto "stack" auto / minmax(0, 1fr); }
+  .logo { width: min(100%, 230px); }
   .stack ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
   .byline { row-gap: 4px; }
   .byline a { display: inline-flex; align-items: center; }

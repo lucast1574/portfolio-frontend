@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowDown } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import ProjectLinks from '@/components/ProjectLinks';
+import ProjectLogo from '@/components/ProjectLogo';
 import { messages } from '@/lib/locale';
 import { projectArticlePath, type ProjectLocale } from '@/lib/project-article';
 import { getProjectArticle } from '@/lib/project-content';
@@ -56,7 +57,7 @@ export async function ProjectArticlePage({ slug, locale }: { slug: string; local
         '@type': 'BlogPosting', '@id': url + '#article', mainEntityOfPage: url, url,
         headline: title, description: article.summary, inLanguage: locale,
         author: { '@type': 'Person', '@id': ORIGIN + '/#lucas-santillan', name: 'Lucas Santillan', url: ORIGIN + '/#about' },
-        image: project.screenshots.length ? project.screenshots.map(({ url: image }) => image) : undefined,
+        image: [project.thumbnail, ...project.screenshots.map(({ url: image }) => image)].filter(Boolean),
         about: { '@type': 'SoftwareApplication', name: project.i18n.name, url: project.links.web || undefined },
       },
       {
@@ -90,6 +91,9 @@ export async function ProjectArticlePage({ slug, locale }: { slug: string; local
           </p>
         </header>
         <div className={styles.reading}>
+          <figure className={styles.logo}>
+            <ProjectLogo slug={project.slug} name={project.i18n.name} thumbnail={project.thumbnail} locale={locale} />
+          </figure>
           <div className={styles.body}>
             {article.blocks.map(({ heading, text }, index) => heading ? <h2 key={index}>{text}</h2> : <p key={index}>{text}</p>)}
           </div>
