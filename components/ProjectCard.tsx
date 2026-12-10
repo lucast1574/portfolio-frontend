@@ -40,7 +40,7 @@ export default function ProjectCard({ project, dict, index, locale }: { project:
 
       <div className="project-copy">
         <div className="project-meta"><span className="project-meta-line" />{isGameServerExperiment ? 'OPEN SOURCE EXPERIMENT' : project.isMobile ? 'APP + WEB' : 'DIGITAL PRODUCT'} <span className="project-meta-separator">/</span> {String(index + 1).padStart(2, '0')}</div>
-        <h3>{articlePath ? <a href={articlePath}>{project.i18n.name}</a> : project.i18n.name}</h3>
+        <h3>{project.i18n.name}</h3>
         {project.i18n.tagline && <p className="project-tagline">{project.i18n.tagline}</p>}
         {project.i18n.description && <p className="project-description">{project.i18n.description}</p>}
         {project.tech?.length > 0 && <div className="project-tech">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>}

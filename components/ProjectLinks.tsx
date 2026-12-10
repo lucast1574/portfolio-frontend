@@ -16,7 +16,7 @@ export function ProjectPrimaryLink({ project, dict, articlePath }: ProjectLinkPr
   const label = articlePath ? dict.readProject : project.slug === 'leasy-ops' ? 'Backoffice' : dict.viewSite;
   const Icon = articlePath ? BookOpen : Globe2;
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="project-link project-link-primary">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="project-link project-link-primary" aria-label={`${label}: ${project.i18n.name}`}>
       <Icon size={17} aria-hidden="true" /> {label} <ArrowUpRight size={16} aria-hidden="true" />
     </a>
   );

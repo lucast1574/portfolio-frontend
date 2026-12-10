@@ -51,7 +51,7 @@
 .stack li { padding: 8px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: 24px; margin-bottom: 40px; }
 .figures figure { min-width: 0; margin: 0; }
-.figures img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.figures img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(72svh, 640px); margin-inline: auto; border-radius: 5px; }
 .figures figcaption { margin-top: 12px; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
 .links { padding: clamp(24px, 4vw, 48px); border-radius: 5px; background: var(--panel); }
 .links h2 { margin-bottom: 22px; }

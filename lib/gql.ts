@@ -12,6 +12,7 @@ const serverEndpoint =
 export const gql = (token?: string) =>
   new GraphQLClient(isServer ? serverEndpoint : publicEndpoint, {
     credentials: 'include',
+    cache: isServer ? 'no-store' : undefined,
     headers: token ? { Authorization: `Bearer ${token}` } : undefined,
   });
 
