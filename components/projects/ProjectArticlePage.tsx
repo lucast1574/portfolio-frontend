@@ -76,7 +76,7 @@ export async function ProjectArticlePage({ slug, locale }: { slug: string; local
     <main className={styles.page} style={{ '--project-accent': project.color || 'var(--lime)' } as CSSProperties}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
       <nav className={styles.navigation} aria-label={spanish ? 'Navegación del artículo' : 'Article navigation'}>
-        <a href={home + '#all-projects'}><ArrowLeft size={18} aria-hidden="true" />{dict.allProjects}</a>
+        <a href={home + '#work'}><ArrowLeft size={18} aria-hidden="true" />{dict.allProjects}</a>
         {otherLocale && <a href={projectArticlePath(otherLocale, slug)} lang={otherLocale} hrefLang={otherLocale}>{spanish ? 'English' : 'Español'}</a>}
       </nav>
       <article>
