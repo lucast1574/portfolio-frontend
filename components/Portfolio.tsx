@@ -19,7 +19,7 @@ export default async function Portfolio({ locale }: { locale: "es" | "en" }) {
     <main className="relative portfolio-motion developer" lang={locale}>
       <a className="skip-content" href="#about">{locale === "es" ? "Ir al contenido" : "Skip to content"}</a>
       <DocumentLocale locale={locale} />
-      <BrandEntrance locale={locale} profile={profile} />
+      <BrandEntrance locale={locale} />
       <ProfileSchema locale={locale} site={site} projects={projects} />
       <Konami />
       <Hero site={site} dict={dict} locale={locale} profile={profile} count={projects.length} />
