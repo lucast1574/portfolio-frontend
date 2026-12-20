@@ -97,10 +97,15 @@
 @media (prefers-reduced-motion:no-preference) {
   .trajectory { animation:revolve 26s linear infinite; }
   @keyframes revolve { to { transform:rotate(360deg); } }
-  .language-bars i { animation:grow-code .64s cubic-bezier(.2,.7,.3,1) backwards; }
-  .day { animation:paint-day .52s ease-out backwards; }
+  .language-bars i { transition:width .85s ease; }
+  .language-chart[data-active="true"] i { animation:grow-code 1s cubic-bezier(.2,.7,.3,1) backwards; }
+  @media (scripting:enabled) {
+    .language-chart[data-active="false"] i { transform:scaleX(0); }
+    .activity[data-active="false"] .day { fill:#202832; }
+  }
+  .activity[data-active="true"] .day:not(.level-0) { animation:paint-day .56s ease-out backwards; }
   @keyframes grow-code { from { transform:scaleX(0); } }
-  @keyframes paint-day { from { opacity:.16; } }
+  @keyframes paint-day { from { fill:#202832; } 48% { fill:var(--lime); } }
 }
 .developer .project-visual { grid-template-rows:minmax(0,1fr); }
 .developer .project-image { max-height:94px; }

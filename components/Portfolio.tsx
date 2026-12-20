@@ -22,7 +22,7 @@ export default async function Portfolio({ locale }: { locale: "es" | "en" }) {
       <BrandEntrance locale={locale} />
       <ProfileSchema locale={locale} site={site} projects={projects} />
       <Konami />
-      <Hero site={site} dict={dict} locale={locale} profile={profile} count={projects.length} />
+      <Hero site={site} dict={dict} locale={locale} profile={profile} projectIds={projects.map(p => p.id)} />
 
       {projects.length > 0 && (
         <section id="work" className="work-section">

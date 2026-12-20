@@ -8,9 +8,9 @@ import GitHubActivity from './GitHubActivity';
 import ContactModal from './ContactModal';
 import AboutProfile from './AboutProfile';
 
-type Props = { site: SiteConfig; dict: Dict; locale: 'es' | 'en'; profile: PublicProfile | null; count: number };
+type Props = { site: SiteConfig; dict: Dict; locale: 'es' | 'en'; profile: PublicProfile | null; projectIds: string[] };
 
-export default function Hero({ site, dict, locale, profile, count }: Props) {
+export default function Hero({ site, dict, locale, profile, projectIds }: Props) {
   const es = locale === 'es';
   const email = site.social.email || 'lucas@santillan.pro';
   const [first, ...rest] = (site.profile.name || 'Lucas Santillan').trim().split(/\s+/);
@@ -19,7 +19,7 @@ export default function Hero({ site, dict, locale, profile, count }: Props) {
       <nav>
         <a href="#top" className="brand-mark" aria-label="Lucas Santillan">LS<span>.</span></a>
         <a href="#experience">{es ? 'Experiencia' : 'Experience'}</a>
-        <a href="#work">{dict.projects} <sup>{count}</sup></a>
+        <a href="#work">{dict.projects} <sup>{projectIds.length}</sup></a>
         <a className="switch-lang" href={es ? '/en' : '/?lang=es'} hrefLang={es ? 'en' : 'es'}>{es ? 'EN' : 'ES'}</a>
       </nav>
     </header>
@@ -53,7 +53,7 @@ export default function Hero({ site, dict, locale, profile, count }: Props) {
         </div>
       </section>
       <div className="dev-feed">
-        <GitHubActivity initial={profile} es={es}/>
+        <GitHubActivity initial={profile} es={es} projectIds={projectIds}/>
         <AboutProfile locale={locale}/>
       </div>
     </div>
