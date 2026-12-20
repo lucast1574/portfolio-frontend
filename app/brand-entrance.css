@@ -1,9 +1,15 @@
-.brand-entrance { display:none; position:fixed; inset:0; z-index:600; place-items:center; pointer-events:none; background:#0d1117; animation:welcome-out .46s 1.3s ease forwards; }
+.brand-entrance { display:none; position:fixed; inset:0; z-index:600; place-items:center; background:radial-gradient(circle at 50% 45%,#192719,#080c12 56%); animation:welcome-out .48s 1.32s cubic-bezier(.7,0,.2,1) forwards; }
 html[data-brand-arrival] .brand-entrance { display:grid; }
-html[data-brand-arrival]::before { content:""; position:fixed; inset:0; z-index:599; pointer-events:none; background:#0d1117; animation:welcome-out .46s 1.3s ease forwards; }
-.brand-entrance-art { width:min(86vw,750px); }
-.brand-entrance-art strong { font-size:clamp(28px,5vw,52px); letter-spacing:-.04em; }
-.brand-entrance-skip { position:absolute; bottom:6%; right:6%; pointer-events:auto; display:flex; align-items:center; gap:12px; min-height:44px; color:#79c0ff; }
+.brand-entrance-art { width:min(90vw,680px); text-align:center; }
+.launch-mark { position:relative; margin:auto; width:min(50vw,36vh,290px); aspect-ratio:1; display:grid; place-items:center; }
+.launch-mark strong { font:900 min(16vw,12vh,96px)/1 Arial,sans-serif; letter-spacing:-.12em; padding-right:.12em; animation:rise-in .6s ease-out backwards; }
+.launch-mark span { color:var(--lime); }
+.launch-mark .trajectory { inset:0; animation-duration:3s; }
+.launch-languages { margin-top:42px; display:flex; justify-content:center; gap:16px 24px; flex-wrap:wrap; }
+.launch-languages span { display:flex; align-items:center; gap:8px; font:14px monospace; animation:rise-in .5s ease-out backwards; }
+.launch-languages i { width:8px; height:8px; border-radius:50%; }
+.brand-entrance-skip { position:absolute; bottom:5%; right:6%; display:flex; align-items:center; gap:12px; min-height:44px; color:var(--lime); }
 .brand-entrance-skip:is(:hover,:focus-visible) { text-decoration:underline; }
-@keyframes welcome-out { to { opacity:0; visibility:hidden; } }
-@media(prefers-reduced-motion:reduce) { html[data-brand-arrival]::before,html[data-brand-arrival] .brand-entrance { display:none; } }
+@keyframes rise-in { from { transform:translateY(24px); opacity:0; } }
+@keyframes welcome-out { to { clip-path:inset(0 0 100%); visibility:hidden; } from { clip-path:inset(0); } }
+@media(prefers-reduced-motion:reduce) { html[data-brand-arrival] .brand-entrance { display:none; } }
