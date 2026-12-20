@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { animate, useInView, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, GitCommitHorizontal } from 'lucide-react';
+import { useInView } from 'framer-motion';
+import Counter from './Counter';
+import { ArrowUpRight, CodeXml, GitCommitHorizontal } from 'lucide-react';
 import type { PublicProfile } from '@/lib/github-profile';
 
 type Props = { initial: PublicProfile | null; es: boolean; projectIds: string[] };
@@ -60,36 +61,22 @@ export default function GitHubActivity({ initial, es, projectIds }: Props) {
   </div>;
 }
 
-function Counter({ value, active, es }: { value: number; active: boolean; es: boolean }) {
-  const reduced = useReducedMotion();
-  const [shown, setShown] = useState(value);
-  const previous = useRef(0);
-  useEffect(() => {
-    if (!active || reduced) return;
-    const controls = animate(previous.current, value, {
-      duration: 1.3, ease: 'easeOut',
-      onUpdate(n) { previous.current = Math.round(n); setShown(previous.current); }
-    });
-    return () => controls.stop();
-  }, [active, reduced, value]);
-  return <b>{(reduced ? value : shown).toLocaleString(es ? 'es-PE' : 'en-US')}</b>;
-}
-
 function LanguageChart({ languages, es, ready }: { languages: PublicProfile['languages']; es: boolean; ready: boolean }) {
   const section = useRef<HTMLDivElement>(null);
   const active = useInView(section, { once: true, amount: .35 }) && ready;
   const total = languages.reduce((sum, lang) => sum + lang.lines, 0);
+  const peak = Math.max(...languages.map(lang => lang.lines));
+  const locale = es ? 'es-PE' : 'en-US';
   return <div ref={section} data-active={active} className="language-chart">
-    <div className="language-heading">{es ? 'Lenguajes más usados' : 'Most used languages'}
-      <span><Counter value={total} active={active} es={es}/> {es ? 'líneas de código · repositorios públicos propios' : 'lines of code · public repositories I own'}</span>
-    </div>
+    <h2><CodeXml size={20}/><span><Counter value={total} active={active} es={es}/> {es ? 'líneas de código' : 'lines of code'}</span></h2>
+    <p>{es ? 'Porcentaje del código en mis repositorios públicos' : 'Share of code in my public repositories'}</p>
     <div className="language-bars">
-      {languages.slice(0, 6).map(({name, lines, color}, i) => <div key={name} title={lines + (es ? ' líneas' : ' lines')}>
+      {languages.slice(0, 6).map(({name, lines, color}, i) => <div key={name} title={lines.toLocaleString(locale) + (es ? ' líneas' : ' lines')}>
         <span>{name} <b>{(lines / total * 100).toFixed(1)}%</b></span>
-        <div><i style={{ background: color, width: lines / total * 100 + '%', animationDelay: i * 85 + 'ms' }} /></div>
+        <div style={{color}}><i style={{ width: lines / peak * 100 + '%', animationDelay: i * 85 + 'ms' }} /></div>
       </div>)}
     </div>
-    <p>{es ? 'Sin forks, comentarios ni líneas en blanco.' : 'Excludes forks, comments and blank lines.'}</p>
+    <p>{es ? 'Barras relativas al lenguaje con más líneas.' : 'Bars scaled to the largest language by line count.'}</p>
   </div>;
 }
 
@@ -103,24 +90,56 @@ function Calendar({ days, es, ready }: { days: PublicProfile['days']; es: boolea
   const offset = new Date(days[0][0]).getUTCDay();
   const columns = Math.ceil((days.length + offset) / 7);
   const label = es ? 'contribuciones' : 'contributions';
+  const [selected, select] = useState<number | null>(null);
+  const last = days.length - 1;
+  const index = Math.min(selected ?? last, last);
+  const [day, , count] = days[index];
+  const unit = count === 1 ? (es ? 'contribución' : 'contribution') : label;
+  const detail = count.toLocaleString(locale) + ' ' + unit + ' · ' + date.format(new Date(day));
+  const width = columns * 15 - 3;
+  const x = Math.floor((index + offset) / 7) * 15 + 6;
+  const y = 21 + ((index + offset) % 7) * 15;
+
   return <section ref={section} data-active={active} className="activity">
     <div className="activity-heading">
       <h2><GitCommitHorizontal size={20}/><span><Counter value={total} active={active} es={es}/> {label}</span></h2>
       <a href="https://github.com/lucast1574" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a>
     </div>
     <div className="calendar">
-      <svg role="img" aria-label={es ? 'Actividad diaria en GitHub' : 'Daily activity on GitHub'} viewBox={'0 0 ' + (columns * 15 - 3) + ' 124'}>
-        {days.map(([day, level, count], i) => {
-          const week = Math.floor((i + offset) / 7);
-          const x = week * 15;
-          return <g key={day + count}>
-            {day.endsWith('-01') && week < columns - 2 && <text x={x} y="11">{month.format(new Date(day))}</text>}
-            <rect x={x} y={21 + ((i + offset) % 7) * 15} width="12" height="12" rx="2.5" className={'day level-' + level} style={{ animationDelay: week * 18 + 'ms' }}>
-              <title>{date.format(new Date(day)) + " · " + count + " " + label}</title>
-            </rect>
-          </g>;
-        })}
-      </svg>
+      <div className="calendar-plot" role="slider" tabIndex={0}
+        aria-label={es ? 'Actividad diaria en GitHub' : 'Daily activity on GitHub'}
+        aria-valuemin={0} aria-valuemax={last} aria-valuenow={index} aria-valuetext={detail}
+        onFocus={() => select(current => current ?? last)}
+        onBlur={() => select(null)}
+        onPointerLeave={event => { if (event.pointerType === 'mouse') select(null); }}
+        onKeyDown={event => {
+          if (event.key === 'Escape') return select(null);
+          const moves: Record<string, number> = {
+            ArrowLeft: index - 7, ArrowRight: index + 7, ArrowUp: index - 1, ArrowDown: index + 1,
+            Home: 0, End: last
+          };
+          if (!(event.key in moves)) return;
+          event.preventDefault();
+          select(Math.max(0, Math.min(last, moves[event.key])));
+        }}>
+        <svg aria-hidden="true" viewBox={'0 0 ' + width + ' 124'}>
+          {days.map(([dateKey, level, value], i) => {
+            const week = Math.floor((i + offset) / 7);
+            const top = 21 + ((i + offset) % 7) * 15;
+            return <g key={dateKey + value}>
+              {dateKey.endsWith('-01') && week < columns - 2 && <text x={week * 15} y="11">{month.format(new Date(dateKey))}</text>}
+              <rect x={week * 15} y={top} width="12" height="12" rx="2.5" className={'day level-' + level} style={{ animationDelay: week * 18 + 'ms' }}
+                stroke="transparent" strokeWidth="3" pointerEvents="all"
+                onPointerEnter={() => select(i)} onClick={() => select(i)}/>
+            </g>;
+          })}
+          {selected !== null && <rect x={x - 6} y={y} width="12" height="12" rx="2.5" fill="white" pointerEvents="none"/>}
+        </svg>
+        {selected !== null && <div className="day-detail" aria-hidden="true"
+          style={{ '--day-x': x / width * 100 + '%', top: y / 124 * 100 + '%' } as CSSProperties}>
+          {detail}
+        </div>}
+      </div>
       <div className="calendar-key">
         <span>{date.format(new Date(days[0][0]))} – {date.format(new Date(days[days.length - 1][0]))}</span>
         <span>{es ? 'Menos' : 'Less'}{[0,1,2,3,4].map(n => <i key={n} className={'level-' + n} />)}{es ? 'Más' : 'More'}</span>
