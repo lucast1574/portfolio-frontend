@@ -30,6 +30,15 @@ export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
       role: es ? 'Ingeniero de machine learning' : 'Machine learning engineer',
       work: es ? 'Desarrollé y entrené agentes de aprendizaje por refuerzo con Python y PyTorch.' : 'Developed and trained reinforcement learning agents using Python and PyTorch.',
       stack: 'Python · PyTorch'
+    },
+    {
+      company: 'Neopatron Technologies',
+      dates: es ? 'Ene 2022 – Feb 2024' : 'Jan 2022 – Feb 2024',
+      role: es ? 'Desarrollador full stack y móvil' : 'Full-stack and mobile developer',
+      work: es
+        ? 'Desarrollé Nexode para desplegar servicios y bases de datos. En SheepLink implementé el registro de asistencia, en The Date las confirmaciones de invitados y en Harkai los reportes geolocalizados y las alertas por zona.'
+        : 'Built Nexode to deploy services and databases. Developed attendance tracking for SheepLink, guest RSVPs for The Date, and location-based incident reports and alerts for Harkai.',
+      stack: 'TypeScript · Next.js · NestJS · Go · Flutter · MongoDB · Docker Swarm'
     }
   ];
   return <section id="experience">
@@ -42,6 +51,9 @@ export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
       </li>)}
     </ol>
     <h2><GraduationCap size={20}/>{es ? 'Formación' : 'Education'}</h2>
-    <p className="education">{es ? 'Ingeniería de Sistemas Computacionales' : 'Computer Systems Engineering'} · Universidad Privada del Norte</p>
+    <p className="education">
+      <strong>{es ? 'Titulado en Ingeniería de Sistemas Computacionales' : 'Professional degree in Computer Systems Engineering'}</strong>
+      <br />Universidad Privada del Norte · Trujillo, {es ? 'Perú' : 'Peru'}
+    </p>
   </section>;
 }

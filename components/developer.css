@@ -119,15 +119,21 @@
   .dev-overview,.dev-profile,.dev-feed { display:block; width:100%; padding:0; }
   .dev-profile h1 { font-size:32px; letter-spacing:-.04em; text-transform:none; }
   .role { color:#154776; }
-  .readme-content { font-size:14px; }
+  .readme-content { font-size:14px; max-width:none; }
   .dev-links,.dev-links .print-link { display:flex; gap:16px; font-size:13px; }
   .dev-links { padding-block:12px; margin-top:14px; border-bottom:1px solid var(--line); }
   .dev-links a { color:#115992; }
-  .signature h1 em { font:inherit; color:inherit; }
+  .signature h1 em { display:inline; font:inherit; color:inherit; }
+  .signature em:after { content:none; }
+  .dev-feed { padding-top:24px; }
   .readme-content { padding:0; margin:20px 0; }
   .dev-feed h2 { font-size:20px; color:#154776; }
   .readme-content > p,.dev-history p,.education { color:#17202a; max-width:none; }
-  .dev-history li { break-inside:avoid; }
+  .dev-history { margin-block:14px 18px; }
+  .dev-history li { break-inside:avoid; padding-bottom:14px; }
+  .dev-history p { margin-block:4px; }
+  .dev-history h3 { font-size:15px; }
+  .dev-history .dates { font-size:11px; }
 }
 @media screen and (max-width:950px) {
   .code-stats { grid-template-columns:1fr; gap:32px; }
