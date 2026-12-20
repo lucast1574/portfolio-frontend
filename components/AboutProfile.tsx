@@ -1,31 +1,47 @@
-import Image from 'next/image';
-import { Code2, Cpu, Layers3, Smartphone } from 'lucide-react';
+import { BriefcaseBusiness, GraduationCap } from 'lucide-react';
 
 export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
   const es = locale === 'es';
-  const practices = [
-    { icon: Code2, label: es ? 'Desarrollo Full Stack' : 'Full Stack development' },
-    { icon: Cpu, label: 'AI Engineer' },
-    { icon: Layers3, label: es ? 'Productos y plataformas web' : 'Web products and platforms' },
-    { icon: Smartphone, label: es ? 'Aplicaciones y experiencias móviles' : 'Apps and mobile experiences' },
+  const jobs = [
+    {
+      company: 'Leasy',
+      dates: es ? 'Mar 2026 – Actualidad' : 'Mar 2026 – Present',
+      role: es ? 'Ingeniero full stack y móvil' : 'Full-stack & mobile engineer',
+      work: es ? 'Lideré el desarrollo de Leasy Ops. Construí la app de visitas, los servicios en Django y el panel de supervisión en Svelte para los equipos de operaciones.' : 'Led development of Leasy Ops. Built the field app, Django services and Svelte dashboard that operations teams use to supervise site visits.',
+      stack: 'Flutter · Dart · Django · PostgreSQL · Svelte'
+    },
+    {
+      company: 'ApturaLabs',
+      dates: 'Jul 2025 – Feb 2026',
+      role: es ? 'Desarrollador full stack' : 'Full-stack developer',
+      work: es ? 'Desarrollé la interfaz de Bespire en Next.js y su API GraphQL con NestJS y MongoDB. También trabajé en la web de Aptura con Astro.' : 'Built the Bespire interface in Next.js and its GraphQL API with NestJS and MongoDB. Also worked on Aptura’s website with Astro.',
+      stack: 'TypeScript · Next.js · NestJS · GraphQL · MongoDB'
+    },
+    {
+      company: 'ElecCorp',
+      dates: es ? 'Dic 2024 – May 2025' : 'Dec 2024 – May 2025',
+      role: es ? 'Desarrollador full stack' : 'Full-stack developer',
+      work: es ? 'Implementé servicios en Go para consultar la red Solana y gestionar transacciones desde aplicaciones web en Vue.js.' : 'Implemented Go services to query the Solana network and manage transactions from Vue.js applications.',
+      stack: 'Go · Docker · Solana RPC · Vue.js'
+    },
+    {
+      company: 'ElecCorp',
+      dates: 'Mar 2024 – Jul 2024',
+      role: es ? 'Ingeniero de machine learning' : 'Machine learning engineer',
+      work: es ? 'Desarrollé y entrené agentes de aprendizaje por refuerzo con Python y PyTorch.' : 'Developed and trained reinforcement learning agents using Python and PyTorch.',
+      stack: 'Python · PyTorch'
+    }
   ];
-
-  return (
-    <section className="profile-about profile-about-with-photo" id="about" aria-labelledby="profile-about-title">
-      <figure className="profile-portrait">
-        <div className="profile-portrait-orbit" aria-hidden="true" />
-        <div className="profile-portrait-image">
-          <Image src="/lucas-santillan.jpg" alt={es ? 'Retrato de Lucas Santillan, desarrollador Full Stack y AI Engineer' : 'Portrait of Lucas Santillan, Full Stack Developer and AI Engineer'} width={960} height={960} sizes="(max-width: 760px) calc(100vw - 48px), 420px" />
-        </div>
-        <figcaption><span>Lucas Santillan</span><span>{es ? 'Ideas → productos' : 'Ideas → products'}</span></figcaption>
-      </figure>
-      <div className="profile-about-copy">
-        <p className="section-kicker">{es ? 'Sobre mí' : 'About me'}</p>
-        <h2 id="profile-about-title">{es ? 'Soy Lucas Santillan.' : 'I’m Lucas Santillan.'}</h2>
-        <p>{es ? 'Desarrollo software que conecta una idea con un producto que se puede usar. Trabajo en aplicaciones web y móviles, APIs e interfaces, con atención a cómo se construyen y cómo se sienten.' : 'I develop software that connects an idea with a product people can use. I work on web and mobile applications, APIs and interfaces, paying attention to how they are built and how they feel.'}</p>
-        <p>{es ? 'En este portafolio comparto mis productos, experimentos y proyectos. Cada trabajo muestra el problema, las tecnologías y un enlace para conocerlo.' : 'This portfolio brings together my products, experiments and projects. Each piece of work includes its purpose, technologies and a link to explore it.'}</p>
-        <ul>{practices.map(({ icon: Icon, label }) => <li key={label}><Icon aria-hidden="true" /><span>{label}</span></li>)}</ul>
-      </div>
-    </section>
-  );
+  return <section id="experience">
+    <h2><BriefcaseBusiness size={19}/>{es ? 'Experiencia profesional' : 'Work experience'}</h2>
+    <ol className="dev-history">
+      {jobs.map(job => <li key={job.dates}>
+        <div><h3>{job.company} <span>· {job.role}</span></h3><span className="dates">{job.dates}</span></div>
+        <p>{job.work}</p>
+        <small>{job.stack}</small>
+      </li>)}
+    </ol>
+    <h2><GraduationCap size={20}/>{es ? 'Formación' : 'Education'}</h2>
+    <p className="education">{es ? 'Ingeniería de Sistemas Computacionales' : 'Computer Systems Engineering'} · Universidad Privada del Norte</p>
+  </section>;
 }

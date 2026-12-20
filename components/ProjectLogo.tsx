@@ -12,7 +12,7 @@ type ProjectLogoProps = {
 
 export default function ProjectLogo({ slug, name, thumbnail, locale }: ProjectLogoProps) {
   const [failedImages, setFailedImages] = useState<string[]>([]);
-  const bundledLogo = slug === 'vidrios-veca' ? '/projects/vidrios-veca.svg' : undefined;
+  const bundledLogo = slug === 'vidrios-veca' ? '/projects/vidrios-veca.svg' : '/projects/' + encodeURIComponent(slug) + '.png';
   const source = [thumbnail, bundledLogo].find((url) => url && !failedImages.includes(url));
 
   if (!source) {

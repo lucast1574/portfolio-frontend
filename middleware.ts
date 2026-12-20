@@ -4,7 +4,7 @@ import { ORIGIN } from '@/lib/seo';
 
 export function middleware(request: NextRequest) {
   const root = request.nextUrl.pathname === '/';
-  if (root && browserLanguage(request.headers.get('accept-language')) === 'en') {
+  if (root && request.nextUrl.searchParams.get('lang') !== 'es' && browserLanguage(request.headers.get('accept-language')) === 'en') {
     // Next middleware can see the internal hostname behind a reverse proxy.
     const target = new URL(`/en${request.nextUrl.search}`, ORIGIN);
     const response = NextResponse.redirect(target, 307);

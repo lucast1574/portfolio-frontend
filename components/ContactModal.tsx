@@ -66,10 +66,10 @@ export default function ContactModal({ dict, site, className, children }: {
         {open && (
           <motion.div className="contact-modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
             <motion.div ref={dialog} className="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" initial={{ opacity: 0, y: 35, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: .98 }} transition={{ duration: .28, ease: [0.16, 1, 0.3, 1] }}>
-              <div className="contact-modal-top"><span className="section-kicker">03 / {dict.connect}</span><button type="button" className="modal-close" onClick={() => setOpen(false)} aria-label={isSpanish ? 'Cerrar' : 'Close'}><X size={22} /></button></div>
-              <h2 id="contact-modal-title">{isSpanish ? 'Hablemos de' : 'Tell me about'}<br /><em>{isSpanish ? 'tu idea.' : 'your idea.'}</em></h2>
+              <div className="contact-modal-top"><span className="section-kicker">{dict.connect}</span><button type="button" className="modal-close" onClick={() => setOpen(false)} aria-label={isSpanish ? 'Cerrar' : 'Close'}><X size={22} /></button></div>
+              <h2 id="contact-modal-title">{isSpanish ? 'Hablemos de' : 'Tell me about'}<br /><em>{isSpanish ? 'la oportunidad.' : 'the opportunity.'}</em></h2>
               {status === 'success' ? (
-                <div className="modal-success" role="status"><span><Check size={27} /></span><h3>{isSpanish ? 'Mensaje recibido' : 'Message received'}</h3><p>{isSpanish ? 'Gracias por escribirme. Revisaré tu mensaje en el backoffice y te responderé por correo.' : 'Thanks for reaching out. I’ll read your message and reply by email.'}</p><button type="button" onClick={() => setOpen(false)}>{isSpanish ? 'Cerrar' : 'Close'} <ArrowUpRight size={17} /></button></div>
+                <div className="modal-success" role="status"><span><Check size={27} /></span><h3>{isSpanish ? 'Mensaje recibido' : 'Message received'}</h3><p>{isSpanish ? 'Gracias por escribirme. Revisaré tu mensaje y te responderé por correo.' : 'Thanks for reaching out. I’ll read your message and reply by email.'}</p><button type="button" onClick={() => setOpen(false)}>{isSpanish ? 'Cerrar' : 'Close'} <ArrowUpRight size={17} /></button></div>
               ) : (
                 <form className="contact-form" onSubmit={submit}>
                   <div className="contact-form-row">
@@ -77,7 +77,7 @@ export default function ContactModal({ dict, site, className, children }: {
                     <label>{isSpanish ? 'Correo electrónico' : 'Email'}<input value={email} onChange={(e) => setEmail(e.target.value)} type="email" maxLength={254} autoComplete="email" required placeholder="you@example.com" /></label>
                   </div>
                   <label>{isSpanish ? 'Asunto' : 'Subject'}<input value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={160} required placeholder={isSpanish ? '¿En qué puedo ayudarte?' : 'What can I help with?'} /></label>
-                  <label>{isSpanish ? 'Mensaje' : 'Message'}<textarea value={message} onChange={(e) => setMessage(e.target.value)} maxLength={4000} required rows={5} placeholder={isSpanish ? 'Cuéntame un poco sobre tu proyecto...' : 'Tell me a little about your project...'} /></label>
+                  <label>{isSpanish ? 'Mensaje' : 'Message'}<textarea value={message} onChange={(e) => setMessage(e.target.value)} maxLength={4000} required rows={5} placeholder={isSpanish ? 'Cuéntame un poco sobre la posición y el equipo...' : 'Tell me a little about the position and team...'} /></label>
                   {status === 'error' && <p className="contact-form-error" role="alert">{isSpanish ? 'No se pudo enviar el mensaje. Inténtalo de nuevo.' : 'Your message could not be sent. Please try again.'}</p>}
                   <button type="submit" className="contact-submit" disabled={status === 'sending'}>{status === 'sending' ? (isSpanish ? 'Enviando...' : 'Sending...') : (isSpanish ? 'Enviar mensaje' : 'Send message')} <Send size={17} /></button>
                 </form>

@@ -12,8 +12,8 @@ export default function Footer({ dict, site }: { dict: Dict; site: SiteConfig })
     <>
       <section id="contact" className="contact-section">
         <div className="contact-inner">
-          <span className="section-kicker">03 / {dict.connect}</span>
-          <h2 className="contact-title">{isSpanish ? 'Hagamos' : "Let’s make"}<br /><em>{isSpanish ? 'algo grande.' : 'it happen.'}</em></h2>
+          <span className="section-kicker">{dict.connect}</span>
+          <h2 className="contact-title">{isSpanish ? 'Hablemos de' : 'Let’s discuss'}<br /><em>{isSpanish ? 'tu vacante' : 'your opening'}</em></h2>
           <ContactModal dict={dict} site={site} className="contact-link">{isSpanish ? 'Envíame un mensaje' : 'Send me a message'} <ArrowUpRight size={25} strokeWidth={1.5} /></ContactModal>
           <div className="contact-alternatives">
             <span>{isSpanish ? 'También podemos conectar en' : 'You can also find me on'}</span>

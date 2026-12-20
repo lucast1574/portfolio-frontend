@@ -1,69 +1,64 @@
-'use client';
-
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowDownRight, Github, Linkedin, Mail, Youtube } from 'lucide-react';
-import PracticeStrip from './PracticeStrip';
+import Image from 'next/image';
+import { BookOpen, BriefcaseBusiness, Download, FolderGit2, Github, Languages, Linkedin, Mail, MapPin, Youtube } from 'lucide-react';
 import { LINKEDIN_URL, YOUTUBE_URL } from '@/lib/social';
 import type { SiteConfig } from '@/lib/types';
+import type { PublicProfile } from '@/lib/github-profile';
 import type { Dict } from '@/lib/locale';
+import { LanguageChart, GitHubActivity } from './GitHubActivity';
+import ContactModal from './ContactModal';
+import AboutProfile from './AboutProfile';
 
-export default function Hero({ site, dict }: { site: SiteConfig; dict: Dict }) {
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
-  const socials = [
-    { href: site.social.github, label: 'GitHub', icon: Github },
-    { href: site.social.linkedin || LINKEDIN_URL, label: 'LinkedIn', icon: Linkedin },
-    { href: YOUTUBE_URL, label: 'YouTube', icon: Youtube },
-    { href: site.social.email ? `mailto:${site.social.email}` : undefined, label: 'Email', icon: Mail },
-  ].filter((item) => item.href);
+type Props = { site: SiteConfig; dict: Dict; locale: 'es' | 'en'; profile: PublicProfile | null; count: number };
 
-  return (
-    <>
-      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
-      <section id="top" className="hero-section">
-        <a href="#top" className="brand-mark hero-signature" aria-label="Lucas Santillan">LS<span>.</span></a>
-        <div className="hero-grid" aria-hidden="true" />
-        <div className="orbital-path" aria-hidden="true"><span className="orbital-satellite" /><span className="orbital-crosshair" /></div>
-        <div className="hero-orb hero-orb-one" aria-hidden="true" />
-        <div className="hero-orb hero-orb-two" aria-hidden="true" />
-
-        <div className="hero-inner">
-          <motion.div className="hero-topline" initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
-            <div className="hero-eyebrow">{site.profile.role || dict.role}</div>
-            <div className={`hero-status ${site.workingOn ? 'hero-status-busy' : ''}`}>
-              <span className="status-dot" /> {site.workingOn ? `${dict.workingOn}: ${site.workingOn.title}` : dict.available}
-            </div>
-          </motion.div>
-
-          <h1 className="hero-title" aria-label={site.profile.name}>
-            {(site.profile.name || 'Lucas Santillan').split(' ').map((word, index) => (
-              <span className="hero-title-line" key={`${word}-${index}`}>
-                <motion.span initial={false} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.9, delay: 0.12 + index * 0.13, ease: [0.16, 1, 0.3, 1] }}>
-                  {word}{index === 1 && <span className="hero-period">.</span>}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
-
-          <motion.div className="hero-bottom" initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.65 }}>
-            <div className="hero-intro">
-              <span className="section-kicker">01 / INTRO</span>
-              <p>{site.profile.bio || (dict.selected === 'Trabajo seleccionado' ? 'Construyo productos digitales, experiencias y herramientas para ideas que merecen existir.' : 'I build digital products, experiences, and tools for ideas worth bringing to life.')}</p>
-            </div>
-            <a className="hero-work-link" href="#work" aria-label={dict.selected}>
-              <span>{dict.selected}</span><ArrowDownRight size={27} strokeWidth={1.5} />
-            </a>
-          </motion.div>
+export default function Hero({ site, dict, locale, profile, count }: Props) {
+  const es = locale === 'es';
+  const email = site.social.email || 'lucas@santillan.pro';
+  return <>
+    <header className="dev-header" id="top">
+      <nav className="dev-width">
+        <a href="#top" className="handle"><Github size={24}/> lucast1574</a>
+        <div className="dev-tabs">
+          <a href="#about"><BookOpen/>{es ? 'Perfil' : 'Overview'}</a>
+          <a href="#experience"><BriefcaseBusiness/>{es ? 'Experiencia' : 'Experience'}</a>
+          <a href="#work"><FolderGit2/>{dict.projects}<span>{count}</span></a>
         </div>
-
-        <div className="hero-edge-label" aria-hidden="true">PORTFOLIO / {new Date().getFullYear()}</div>
-      </section>
-
-      <PracticeStrip english={dict.selected === "Selected work"} />
-
-      <div className="social-rail" aria-label="Social links">
-        {socials.map(({ href, label, icon: Icon }) => <a key={label} href={href} target={href?.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer" aria-label={label}><Icon size={17} strokeWidth={1.8} /></a>)}
+        <a className="switch-lang" href={es ? '/en' : '/?lang=es'} hrefLang={es ? 'en' : 'es'}><Languages size={17}/>{es ? 'English' : 'Español'}</a>
+      </nav>
+    </header>
+    <div className="dev-width dev-overview" id="about">
+      <aside className="dev-profile">
+        <Image className="dev-photo" priority unoptimized src="/lucas-santillan.jpg" alt="Lucas Santillan" width={480} height={480} />
+        <div>
+          <h1>{site.profile.name || 'Lucas Santillan'}</h1>
+          <p>{site.profile.role || dict.role}</p>
+        </div>
+        <div className="dev-actions">
+          <a className="cv-button" href={'/Lucas-Santillan-' + locale + '.pdf'} download><Download size={17}/>{es ? 'Descargar CV' : 'Download CV'}</a>
+          <ContactModal site={site} dict={dict} className="dev-contact"><Mail size={17}/>{es ? 'Contactar' : 'Contact'}</ContactModal>
+        </div>
+        <div className="dev-links">
+          <span><MapPin/>Lima, Perú</span>
+          <a href={'mailto:' + email}><Mail/>{email}</a>
+          <a href={site.social.linkedin || LINKEDIN_URL}><Linkedin/>LinkedIn</a>
+          <a href={site.social.github || 'https://github.com/lucast1574'}><Github/>lucast1574</a>
+          <a href={YOUTUBE_URL}><Youtube/>@lucast5740</a>
+          <a className="print-link" href="https://lucas.santillan.pro">lucas.santillan.pro</a>
+        </div>
+      </aside>
+      <div className="dev-feed">
+        <section className="readme">
+          <div className="file-title"><BookOpen size={16}/> lucast1574 <span>/</span> README.md</div>
+          <div className="readme-content">
+            <h2>{es ? 'Desarrollo full stack y móvil' : 'Full-stack & mobile development'}</h2>
+            <p>{site.profile.bio || (es ? 'En Leasy conecté las visitas de campo con el panel de operaciones. En Nexode desarrollé herramientas para desplegar aplicaciones y seguir su estado desde el móvil.' : 'At Leasy, I connected field visits to the operations dashboard. At Nexode, I built tools to deploy applications and track them from a phone.')}</p>
+            <p className="job-status"><span/>{es ? 'Busco un puesto a tiempo completo' : 'Open to full-time roles'}</p>
+            {site.workingOn && <p>{dict.workingOn} · {site.workingOn.title}</p>}
+            {profile && <LanguageChart languages={profile.languages} es={es}/>}
+          </div>
+        </section>
+        {profile && <GitHubActivity days={profile.days} es={es}/>}
+        <AboutProfile locale={locale}/>
       </div>
-    </>
-  );
+    </div>
+  </>;
 }
