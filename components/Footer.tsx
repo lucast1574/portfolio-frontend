@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import CvLink from './CvLink';
 import ContactModal from '@/components/ContactModal';
 import { LINKEDIN_URL } from '@/lib/social';
 import type { Dict } from '@/lib/locale';
@@ -13,8 +14,12 @@ export default function Footer({ dict, site }: { dict: Dict; site: SiteConfig })
       <section id="contact" className="contact-section">
         <div className="contact-inner">
           <span className="section-kicker">{dict.connect}</span>
-          <h2 className="contact-title">{isSpanish ? 'Hablemos de' : 'Let’s discuss'}<br /><em>{isSpanish ? 'tu vacante' : 'your opening'}</em></h2>
-          <ContactModal dict={dict} site={site} className="contact-link">{isSpanish ? 'Envíame un mensaje' : 'Send me a message'} <ArrowUpRight size={25} strokeWidth={1.5} /></ContactModal>
+          <h2 className="contact-title">{isSpanish ? 'Busco sumarme a' : 'I’d love to join'} <em>{isSpanish ? 'tu equipo' : 'your team'}</em></h2>
+          <p>{isSpanish ? 'Me interesan puestos de desarrollo full stack o móvil a tiempo completo.' : 'I’m looking for a full-time role in full-stack or mobile development.'}</p>
+          <div className="dev-actions">
+            <ContactModal dict={dict} site={site} className="dev-contact">{isSpanish ? 'Envíame un mensaje' : 'Send me a message'} <ArrowUpRight size={18} /></ContactModal>
+            <CvLink locale={isSpanish ? 'es' : 'en'}/>
+          </div>
           <div className="contact-alternatives">
             <span>{isSpanish ? 'También podemos conectar en' : 'You can also find me on'}</span>
             <a href={site.social.linkedin || LINKEDIN_URL} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a>

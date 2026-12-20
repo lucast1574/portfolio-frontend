@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import { Download, Github, Linkedin, Mail, MapPin, Youtube } from 'lucide-react';
+import CvLink from './CvLink';
+import { Github, Linkedin, Mail, MapPin, Youtube } from 'lucide-react';
 import { LINKEDIN_URL, YOUTUBE_URL } from '@/lib/social';
 import type { SiteConfig } from '@/lib/types';
 import type { PublicProfile } from '@/lib/github-profile';
@@ -40,7 +41,7 @@ export default function Hero({ site, dict, locale, profile, projectIds }: Props)
           {site.workingOn && <p>{dict.workingOn} · {site.workingOn.title}</p>}
         </div>
         <div className="dev-actions">
-          <a className="cv-button" href={'/Lucas-Santillan-' + locale + '.pdf'} download><Download size={17}/>{es ? 'Descargar CV' : 'Download CV'}</a>
+          <CvLink locale={locale}/>
           <ContactModal site={site} dict={dict} className="dev-contact"><Mail size={17}/>{es ? 'Contactar' : 'Contact'}</ContactModal>
         </div>
         <div className="dev-links">

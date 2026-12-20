@@ -1,5 +1,6 @@
-import { Braces, BrainCircuit, Cloud, GraduationCap, Layers, Smartphone } from 'lucide-react';
+import { Braces, BrainCircuit, Cloud, GraduationCap, Layers, MapPin, Smartphone } from 'lucide-react';
 import { monthsWorked } from '@/lib/experience';
+import Campus from './Campus';
 import Counter from './Counter';
 
 export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
@@ -69,10 +70,14 @@ export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
         </li>)}
       </ol>
     </div>
-    <h2><GraduationCap size={20}/>{es ? 'Formación' : 'Education'}</h2>
-    <p className="education">
-      <strong>{es ? 'Titulado en Ingeniería de Sistemas Computacionales' : 'Professional degree in Computer Systems Engineering'}</strong>
-      <br />Universidad Privada del Norte · Trujillo, {es ? 'Perú' : 'Peru'}
-    </p>
+    <section className="education" aria-labelledby="education-title">
+      <div>
+        <h2 id="education-title"><GraduationCap size={21}/> {es ? 'Formación' : 'Education'}</h2>
+        <h3>Universidad Privada del Norte</h3>
+        <p>{es ? 'Titulado en Ingeniería de Sistemas Computacionales' : 'Professional degree in Computer Systems Engineering'}</p>
+        <span><MapPin size={16}/> Trujillo, {es ? 'Perú' : 'Peru'}</span>
+      </div>
+      <Campus/>
+    </section>
   </section>;
 }
