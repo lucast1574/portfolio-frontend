@@ -1,0 +1,63 @@
+/* Keep the artwork behind the logo and outside the interactive corners. */
+.project-art {
+  --ink:color-mix(in srgb,var(--project-accent) 68%,white);
+  position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent);
+}
+.project-art i,.project-art::before,.project-art svg { position:absolute; }
+.project-art i {
+  width:144px; aspect-ratio:1; border-radius:50%; border:1px solid var(--ink);
+  opacity:.38; --effect:revolve 14s linear;
+}
+.project-art i::after { content:""; position:absolute; left:50%; top:-3px; width:6px; height:6px; border-radius:50%; background:var(--ink); }
+.project-art svg { width:100%; height:65%; fill:none; stroke:var(--ink); opacity:.55; stroke-width:1.5; }
+.project-art svg + i { display:none; }
+.project-art[data-project="nexode"] ~ .project-image { --move:leap 3.8s; }
+.project-art[data-project="sheeplink"] ~ .project-image { --move:leap 5.1s; }
+.project-art:is([data-project="nexode"],[data-project="mapora"])::before {
+  content:""; width:82px; height:9px; bottom:11%; border-radius:50%; background:#05091099;
+  --effect:landing-shadow 3.8s ease-in-out;
+}
+.project-art[data-project="nexode"] i { rotate:26deg; scale:1.5 .79; border-style:dashed; opacity:.24; }
+.project-art[data-project="mapora"] i { scale:1 .12; top:44%; --effect:echo 3.8s ease-out; }
+.project-art[data-project="mapora"] ~ .project-image { --move:pin-drop 3.8s; }
+.project-art[data-project="harkai"] i,
+.project-art[data-project="harkai"]::before {
+  content:""; width:110px; aspect-ratio:1; border-radius:50%; border:1px solid var(--ink);
+  --effect:echo 3.6s ease-out; opacity:.24;
+}
+.project-art[data-project="harkai"]::before { --effect:echo 3.6s -.9s ease-out; }
+.project-art[data-project="leasy-ops"] i {
+  width:130%; height:54px; aspect-ratio:auto; rotate:-10deg; border-inline:none; border-radius:0;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 12px, transparent 12px 28px) center/100% 2px no-repeat;
+  --effect:travel-road 1.6s linear;
+}
+.project-art[data-project="leasy-ops"] ~ .project-image { --move:drive 5s; }
+.project-art[data-project="save-the-date"] i { border-style:dashed; --effect:revolve 36s linear reverse; }
+.project-art[data-project="save-the-date"] ~ .project-image { --move:bloom 16s; }
+.project-art:is([data-project="bespire"],[data-project="the-date"]) i {
+  opacity:.68; border-color:transparent;
+  background:radial-gradient(circle at 15% 20%,var(--ink) 3px,transparent 4px),radial-gradient(circle at 88% 70%,var(--lime) 4px,transparent 5px),radial-gradient(circle at 22% 86%,white 2px,transparent 3px);
+}
+.project-art[data-project="the-date"] i { --effect:revolve 10s linear reverse; }
+.project-art:is([data-project="vidrios-veca"],[data-project="api-sunat"],[data-project="vitruko"]) i {
+  width:28%; height:160%; border:0; border-radius:0; background:linear-gradient(90deg,transparent,#ffffff46,transparent);
+  transform:skewX(-18deg); --effect:glide 4.5s ease-in-out;
+}
+.project-art[data-project="vitruko"] i { width:45%; height:2px; background:var(--ink); --effect:read-code 4s ease-in-out; }
+@media (prefers-reduced-motion:no-preference) {
+  .project-art[data-visible="true"] ~ .project-image { animation:var(--move,hover-mark 4.8s) ease-in-out infinite; }
+  .project-art[data-visible="true"] i,.project-art[data-visible="true"]::before { animation:var(--effect) infinite; }
+  .project-art[data-visible="true"] path { stroke-dasharray:100; animation:draw-market 6s ease-in-out infinite; }
+  @keyframes hover-mark { 50% { translate:0 -7px; rotate:4deg; } }
+  @keyframes leap { 0%,100% { rotate:-4deg; } 40% { translate:0 -14px; rotate:8deg; } 74% { translate:0 8px; scale:1.05 .96; } }
+  @keyframes landing-shadow { 40% { scale:.65; opacity:.45; } }
+  @keyframes pin-drop { 40% { translate:0 10px; } 54% { translate:0 3px; } 66% { translate:0 6px; } }
+  @keyframes drive { 0%,100% { translate:-18px 3px; } 50% { translate:18px -3px; } }
+  @keyframes travel-road { to { transform:translateX(-28px); } }
+  @keyframes bloom { 50% { scale:1.1; } to { rotate:1turn; } }
+  @keyframes echo { 0% { transform:scale(.65); opacity:0; } 20% { opacity:.6; } 100% { transform:scale(2.4); opacity:0; } }
+  @keyframes glide { 0%,15% { translate:-230% 0; } 85%,100% { translate:230% 0; } }
+  @keyframes read-code { 0%,100% { translate:0 -50px; } 50% { translate:0 50px; } }
+  @keyframes draw-market { 0% { stroke-dashoffset:100; } 45%,60% { stroke-dashoffset:0; } 100% { stroke-dashoffset:-100; } }
+}

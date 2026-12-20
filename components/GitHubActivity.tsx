@@ -1,22 +1,50 @@
-import { ArrowUpRight, GitCommitHorizontal } from 'lucide-react';
-import type { PublicProfile } from '@/lib/github-profile';
+'use client';
 
-export function LanguageChart({ languages, es }: { languages: PublicProfile['languages']; es: boolean }) {
-  return <div className="language-chart">
-    <div className="language-heading">{es ? 'Lenguajes más usados' : 'Most used languages'}
-      <span>{es ? 'Repositorios públicos propios · sin forks' : 'Public repositories I own · excluding forks'}</span>
-    </div>
-    <div className="language-bars">
-      {languages.map(({name, count, color}, i) => <div key={name}>
-        <span>{name} <b>{count}</b></span>
-        <div><i style={{ background: color, width: count / languages[0].count * 100 + '%', animationDelay: i * 85 + 'ms' }} /></div>
-      </div>)}
-    </div>
-    <p>{es ? 'Por lenguaje principal de cada repositorio.' : 'By primary language of each repository.'}</p>
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, GitCommitHorizontal } from 'lucide-react';
+import { getPublicProfile, type PublicProfile } from '@/lib/github-profile';
+
+export default function GitHubActivity({ initial, es }: { initial: PublicProfile | null; es: boolean }) {
+  const [profile, setProfile] = useState(initial);
+  useEffect(() => {
+    async function refresh() {
+      if (document.hidden) return;
+      const next = await getPublicProfile();
+      if (next) setProfile(next);
+    }
+    if (!initial) void refresh();
+    const timer = window.setInterval(refresh, 120000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [initial]);
+
+  if (!profile) return null;
+  return <div className="code-stats">
+    <LanguageChart languages={profile.languages} es={es}/>
+    <Calendar days={profile.days} es={es}/>
   </div>;
 }
 
-export function GitHubActivity({ days, es }: { days: PublicProfile['days']; es: boolean }) {
+function LanguageChart({ languages, es }: { languages: PublicProfile['languages']; es: boolean }) {
+  const total = languages.reduce((sum, lang) => sum + lang.lines, 0);
+  return <div className="language-chart">
+    <div className="language-heading">{es ? 'Lenguajes más usados' : 'Most used languages'}
+      <span>{total.toLocaleString(es ? 'es-PE' : 'en-US')} {es ? 'líneas de código · repositorios públicos propios' : 'lines of code · public repositories I own'}</span>
+    </div>
+    <div className="language-bars">
+      {languages.slice(0, 6).map(({name, lines, color}, i) => <div key={name} title={lines + (es ? ' líneas' : ' lines')}>
+        <span>{name} <b>{(lines / total * 100).toFixed(1)}%</b></span>
+        <div><i style={{ background: color, width: lines / total * 100 + '%', animationDelay: i * 85 + 'ms' }} /></div>
+      </div>)}
+    </div>
+    <p>{es ? 'Sin forks, comentarios ni líneas en blanco.' : 'Excludes forks, comments and blank lines.'}</p>
+  </div>;
+}
+
+function Calendar({ days, es }: { days: PublicProfile['days']; es: boolean }) {
   const locale = es ? 'es-PE' : 'en-US';
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const month = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });

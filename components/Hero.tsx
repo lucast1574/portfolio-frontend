@@ -4,7 +4,7 @@ import { LINKEDIN_URL, YOUTUBE_URL } from '@/lib/social';
 import type { SiteConfig } from '@/lib/types';
 import type { PublicProfile } from '@/lib/github-profile';
 import type { Dict } from '@/lib/locale';
-import { LanguageChart, GitHubActivity } from './GitHubActivity';
+import GitHubActivity from './GitHubActivity';
 import ContactModal from './ContactModal';
 import AboutProfile from './AboutProfile';
 
@@ -45,18 +45,15 @@ export default function Hero({ site, dict, locale, profile, count }: Props) {
         </div>
         <div className="dev-links">
           <span><MapPin/>Lima, Perú</span>
-          <a href={'mailto:' + email}><Mail/>{email}</a>
-          <a href={site.social.linkedin || LINKEDIN_URL}><Linkedin/>LinkedIn</a>
-          <a href={site.social.github || 'https://github.com/lucast1574'}><Github/>lucast1574</a>
-          <a href={YOUTUBE_URL}><Youtube/>@lucast5740</a>
+          <a target="_blank" rel="noopener noreferrer" href={'mailto:' + email}><Mail/>{email}</a>
+          <a target="_blank" rel="noopener noreferrer" href={site.social.linkedin || LINKEDIN_URL}><Linkedin/>LinkedIn</a>
+          <a target="_blank" rel="noopener noreferrer" href={site.social.github || 'https://github.com/lucast1574'}><Github/>lucast1574</a>
+          <a target="_blank" rel="noopener noreferrer" href={YOUTUBE_URL}><Youtube/>@lucast5740</a>
           <a className="print-link" href="https://lucas.santillan.pro">lucas.santillan.pro</a>
         </div>
       </section>
       <div className="dev-feed">
-        {profile && <div className="code-stats">
-          <LanguageChart languages={profile.languages} es={es}/>
-          <GitHubActivity days={profile.days} es={es}/>
-        </div>}
+        <GitHubActivity initial={profile} es={es}/>
         <AboutProfile locale={locale}/>
       </div>
     </div>

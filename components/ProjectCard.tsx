@@ -1,14 +1,19 @@
 'use client';
 
-import { motion, type MotionStyle } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useInView, type MotionStyle } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import ProjectLinks from './ProjectLinks';
 import ProjectLogo from './ProjectLogo';
+import './project-art.css';
 import { parseProjectArticle, projectArticlePath, type ProjectLocale } from '@/lib/project-article';
 import type { Project } from '@/lib/types';
 import type { Dict } from '@/lib/locale';
 
 export default function ProjectCard({ project, dict, index, locale }: { project: Project; dict: Dict; index: number; locale: ProjectLocale }) {
+  const preview = useRef<HTMLDivElement>(null);
+  const visible = useInView(preview);
+  const market = ['fundedhero', 'fundedhero-futures', 'neurafunded', 'umbral'].includes(project.slug);
   const color = project.color || '#a9f04d';
   const style = { '--project-accent': color } as MotionStyle;
   const isGameServerExperiment = project.slug === 'game-server-experiments';
@@ -32,9 +37,15 @@ export default function ProjectCard({ project, dict, index, locale }: { project:
         rel={href ? 'noopener noreferrer' : undefined}
         aria-label={href ? `${dict.viewSite}: ${project.i18n.name}` : undefined}
       >
-        <div className="project-visual-grid" aria-hidden="true" />
+        <div ref={preview} className="project-visual-grid" aria-hidden="true" />
+        <div className="project-art" data-project={project.slug} data-visible={visible} aria-hidden="true">
+          {market && <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+            <path pathLength="100" d="M-5 80 36 62 54 69 90 41 112 57 142 36 191 65 228 51 262 67 309 23 340 38 406 5"/>
+          </svg>}
+          <i/>
+        </div>
         <span className="project-visual-index">{String(index + 1).padStart(2, '0')} / {project.year || (isGameServerExperiment ? 'LAB' : project.isMobile ? 'APP' : 'WEB')}</span>
-        <ProjectLogo slug={project.slug} name={project.i18n.name} thumbnail={project.thumbnail} locale={locale} />
+        <ProjectLogo slug={project.slug} name={project.i18n.name} thumbnail={project.slug === 'nexode' ? '/projects/nexo.webp' : project.thumbnail} locale={locale} />
         <span className="project-visual-corner" aria-hidden="true"><ArrowUpRight size={25} strokeWidth={1.4} /></span>
       </VisualTag>
 

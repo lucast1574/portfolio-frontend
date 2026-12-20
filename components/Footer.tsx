@@ -19,7 +19,7 @@ export default function Footer({ dict, site }: { dict: Dict; site: SiteConfig })
             <span>{isSpanish ? 'También podemos conectar en' : 'You can also find me on'}</span>
             <a href={site.social.linkedin || LINKEDIN_URL} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
             <a href={site.social.github || 'https://github.com/lucast1574'} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>
-            {site.social.email && <a href={`mailto:${site.social.email}`}>{isSpanish ? 'Correo' : 'Email'} <ArrowUpRight size={15} /></a>}
+            {site.social.email && <a target="_blank" rel="noopener noreferrer" href={`mailto:${site.social.email}`}>{isSpanish ? 'Correo' : 'Email'} <ArrowUpRight size={15} /></a>}
           </div>
         </div>
       </section>

@@ -137,7 +137,7 @@
 }
 @media screen and (max-width:950px) {
   .code-stats { grid-template-columns:1fr; gap:32px; }
-  .language-bars { grid-template-columns:repeat(5,1fr); gap:16px; }
+  .language-bars { grid-template-columns:repeat(3,1fr); gap:16px; }
   .dev-links { gap:16px 22px; }
 }
 @media screen and (max-width:780px) {
@@ -150,7 +150,6 @@
   .dev-links { font-size:12px; margin-top:8px; }
   .dev-feed { gap:32px; padding-block:32px; }
   .developer .project-list,.developer .creator-section { grid-template-columns:minmax(0,1fr); }
-  .language-bars { grid-template-columns:repeat(3,1fr); }
   .calendar text { font-size:16px; }
 }
 @media screen and (max-width:540px) {
