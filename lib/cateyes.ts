@@ -44,7 +44,7 @@ The bundle builder lets customers mix two shades, review both pairs in a single 
 
 export function cateyes(locale: ProjectLocale): Project {
   return {
-    id: 'cateyes', slug: 'cateyes', order: 3, featured: false, visible: true,
+    id: 'cateyes', slug: 'cateyes', order: 12, featured: false, visible: true,
     color: '#ac4866', i18n: { name: 'CATEYES', ...copy[locale] },
     links: { web: 'https://cateyeslens.com/pe' }, tech: ['Next.js', 'React'],
     repos: [], isMobile: false, screenshots: [],
