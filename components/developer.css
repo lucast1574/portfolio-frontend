@@ -29,12 +29,12 @@
 .readme-content { max-width:52ch; font-size:clamp(16px,1.32vw,19px); color:#ced5d8; }
 .job-status { color:var(--lime); font-size:13px; margin-top:16px; }
 .job-status span { background:currentColor; width:7px; height:7px; border-radius:50%; }
-.dev-actions { gap:16px; }
+.dev-actions { flex-wrap:wrap; gap:16px; }
 .dev-actions > :is(a,button) { justify-content:center; font-weight:700; padding:14px 22px; border-radius:5px; font-size:15px; min-height:48px; }
 .cv-button { color:#080c12; background:var(--lime); }
 .cv-button:hover { background:#dcffa6; }
-.dev-contact { border:1px solid #56616a; }
-.dev-contact:hover { border-color:var(--lime); color:var(--lime); }
+.dev-contact,.cv-download { border:1px solid #56616a; }
+.dev-contact:hover,.cv-download:hover { border-color:var(--lime); color:var(--lime); }
 .dev-links { grid-column:1/-1; flex-wrap:wrap; gap:16px 32px; color:var(--muted); font-size:14px; border-block:1px solid var(--line); padding-block:22px; margin-top:20px; }
 .dev-links svg { width:16px; height:16px; }
 .dev-feed { display:grid; gap:56px; padding-block:48px; }
@@ -125,7 +125,6 @@
 .developer .contact-inner { max-width:1216px; }
 .developer .contact-title { text-wrap:balance; font-size:clamp(32px,4vw,54px); letter-spacing:-.035em; text-transform:none; line-height:1.15; }
 .developer .contact-inner > p { color:#c4cdd9; margin-bottom:24px; }
-.developer .contact-inner .dev-actions { flex-wrap:wrap; }
 .developer .contact-title em { font:italic 1.08em Georgia,serif; }
 @media (prefers-reduced-motion:no-preference) {
   .trajectory { animation:revolve 26s linear infinite; }
@@ -197,6 +196,7 @@
   .dev-header sup { display:none; }
   .signature h1 { margin-top:16px; }
   .dev-actions > :is(a,button) { font-size:14px; flex:auto; padding:12px 8px; }
+  .dev-actions > .dev-contact { flex-basis:100%; }
   .dev-links { gap:14px; }
   .job-status { font-size:12px; }
   .language-bars { grid-template-columns:repeat(2,1fr); }
