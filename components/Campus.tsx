@@ -1,5 +1,16 @@
-export default function Campus() {
-  return <svg className="campus" viewBox="0 0 520 280" fill="none" aria-hidden="true">
+'use client';
+
+import { useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
+
+export default function Campus({ es }: { es: boolean }) {
+  const [night, setNight] = useState(false);
+  const Mode = night ? Sun : Moon;
+  return <button type="button" className="campus-scene" aria-pressed={night}
+    aria-label={es ? 'Vista nocturna del campus' : 'Campus night view'}
+    onClick={() => setNight(!night)}>
+    <Mode className="campus-mode" size={18} aria-hidden="true"/>
+    <svg className="campus" viewBox="0 0 520 280" fill="none" aria-hidden="true">
     <defs>
       <pattern id="campus-grid" width="28" height="28" patternUnits="userSpaceOnUse">
         <path d="M28 0H0V28" stroke="#c8fa73" opacity=".15"/>
@@ -17,7 +28,10 @@ export default function Campus() {
       </g>
     </defs>
     <rect width="520" height="280" fill="url(#campus-grid)"/>
-    <circle cx="334" cy="119" r="83" fill="#c8fa73"/>
+    <g className="campus-sky">
+      <circle cx="334" cy="119" r="83" fill="#c8fa73"/>
+      <circle className="campus-shadow" cx="308" cy="100" r="76" fill="var(--bg)"/>
+    </g>
     <g stroke="#c8fa73" opacity=".45">
       <circle cx="334" cy="119" r="99" strokeDasharray="2 6"/>
       <ellipse cx="287" cy="132" rx="220" ry="67" transform="rotate(-22 287 132)"/>
@@ -29,6 +43,7 @@ export default function Campus() {
       <path fill="url(#campus-wall)" d="M342 223V112l112 30v81Z"/>
       <g transform="matrix(1 .22 0 1 344 124)">
         {[0,26,52].map(y => <rect key={y} y={y} width="106" height="19" fill="url(#campus-glass)" stroke="none"/>)}
+        <WindowLights/>
       </g>
       <path fill="#142520" d="M197 223V96l96-37 66 22v142Z"/>
       <path fill="url(#campus-wall)" d="M293 59l66 22v142h-66Z"/>
@@ -39,6 +54,7 @@ export default function Campus() {
       <path fill="url(#campus-wall)" d="M189 114v109h34v-96Z"/>
       <g transform="matrix(1 -.19 0 1 76 153)" stroke="none">
         <rect width="107" height="67" fill="url(#campus-glass)"/>
+        <WindowLights/>
       </g>
       <path fill="#0c191b" d="M221 175h110v48H221z"/>
       <path d="M231 178v45m13-45v45m51-45v45m13-45v45m13-45v45M255 223v-34h29v34m-15-34v34"/>
@@ -48,5 +64,14 @@ export default function Campus() {
     <use href="#campus-tree" x="93" y="214"/><use href="#campus-tree" x="118" y="219"/>
     <use href="#campus-tree" x="406" y="218"/><use href="#campus-tree" x="433" y="210"/>
     <path className="campus-trace" pathLength="1" stroke="#dcffa0" strokeWidth="2" d="M30 223h34v-80l125-29 8 3V96l-5 1v-9l101-38 71 23v10l-5-2v36l95 25v81h34"/>
-  </svg>;
+  </svg>
+  </button>;
+}
+
+function WindowLights() {
+  return <g stroke="none" fill="#e3ff99" aria-hidden="true">
+    {[1, 5, 9, 6, 14, 17, 3].map((cell, i) =>
+      <rect className="campus-light" key={cell} x={cell % 6 * 18 + 1} y={Math.floor(cell / 6) * 25 + 1}
+        width="14" height="16" style={{ transitionDelay: i * 65 + 'ms' }}/>)}
+  </g>;
 }

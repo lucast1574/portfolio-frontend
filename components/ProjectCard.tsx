@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { motion, useInView, type MotionStyle } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import ProjectLinks from './ProjectLinks';
 import ProjectLogo from './ProjectLogo';
 import './project-art.css';
@@ -53,8 +53,13 @@ export default function ProjectCard({ project, dict, index, locale }: { project:
         <div className="project-meta"><span className="project-meta-line" />{isGameServerExperiment ? 'OPEN SOURCE EXPERIMENT' : project.isMobile ? 'APP + WEB' : 'DIGITAL PRODUCT'} <span className="project-meta-separator">/</span> {String(index + 1).padStart(2, '0')}</div>
         <h3>{project.i18n.name}</h3>
         {project.i18n.tagline && <p className="project-tagline">{project.i18n.tagline}</p>}
-        {project.i18n.description && <p className="project-description">{project.i18n.description}</p>}
-        {project.tech?.length > 0 && <div className="project-tech">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>}
+        {(project.i18n.description || project.tech?.length > 0) && (
+          <details className="project-details">
+            <summary>{locale === 'es' ? 'Detalles y tecnologías' : 'Details and tech stack'} <ChevronDown size={16} aria-hidden="true"/></summary>
+            {project.i18n.description && <p className="project-description">{project.i18n.description}</p>}
+            {project.tech?.length > 0 && <div className="project-tech">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>}
+          </details>
+        )}
 
         <ProjectLinks project={project} dict={dict} articlePath={articlePath} />
       </div>

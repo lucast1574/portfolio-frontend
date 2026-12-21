@@ -1,0 +1,41 @@
+.dev-history summary { list-style:none; cursor:pointer; min-height:38px; outline:none; }
+.dev-history summary::-webkit-details-marker { display:none; }
+.dev-history summary > svg { color:var(--muted); }
+.dev-history summary h3 { margin-right:auto; max-width:calc(100% - 32px); }
+.dev-history summary:is(:hover,:focus-visible),.dev-history details[open] summary { color:var(--lime); }
+.dev-history summary:focus-visible h3 { text-decoration:underline; text-underline-offset:5px; }
+.dev-history li:has(details[open],summary:focus-visible):after { background:var(--lime); }
+.dev-history li:has(details[open],summary:focus-visible) .career-mark { color:var(--bg); background:var(--lime); }
+.dev-history details[open] summary > svg { rotate:180deg; color:var(--lime); }
+.job-duration { display:flex; align-items:center; gap:16px; margin:12px 0 16px; font:13px ui-monospace,monospace; }
+.job-duration span { display:flex; min-width:0; flex:1; gap:3px; }
+.job-duration i { width:8px; height:14px; border-radius:2px; background:var(--lime); transform-origin:bottom; }
+.campus-scene { position:relative; width:100%; max-width:530px; justify-self:center; background:none; border:none; padding:0; cursor:pointer; outline:none; }
+.campus-mode { position:absolute; right:4%; top:4%; color:var(--lime); }
+.campus-scene:is(:hover,:focus-visible) .campus-mode { background:var(--lime); color:var(--bg); border-radius:50%; padding:6px; width:32px; height:32px; }
+.campus-sky { transform-origin:334px 119px; }
+.campus-light,.campus-shadow { opacity:0; }
+.campus-scene[aria-pressed=true] :is(.campus-shadow,.campus-light) { opacity:1; }
+.campus-scene[aria-pressed=true] .campus-sky { transform:translate(42px,-4px) scale(.88); }
+.campus-scene[aria-pressed=true] text { filter:drop-shadow(0 0 6px #c8fa7380); }
+@media (hover:hover) {
+  .campus-scene[aria-pressed=false]:hover .campus-light { opacity:.6; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .campus-light,.campus-shadow,.campus-sky,.campus-mode { transition:opacity .5s,transform .7s ease-in-out,background .3s; }
+
+  .campus-scene:hover .campus-mode { transform:rotate(25deg); }
+  .dev-history summary,.dev-history summary > svg { transition:color .25s,rotate .3s; }
+  .dev-history details[open] .job-duration i { animation:month-rise .36s cubic-bezier(.2,.8,.4,1.5) backwards; }
+  .dev-history details[open] .career-mark svg { animation:job-pop .5s ease-out; }
+  .dev-history li:first-child .career-mark::before {
+    content:""; position:absolute; inset:0; background:var(--lime); border-radius:50%;
+    animation:current-role 3s ease-out infinite; pointer-events:none;
+  }
+  @keyframes current-role { from { opacity:.36; } 55%,to { opacity:0; scale:1.55; } }
+  @keyframes month-rise { from { transform:scaleY(0); } }
+  @keyframes job-pop { 45% { transform:scale(1.25) rotate(12deg); } }
+}
+@media print {
+  .campus-scene,.job-duration,.dev-history summary > svg { display:none; }
+}

@@ -1,7 +1,8 @@
-import { Braces, BrainCircuit, Cloud, GraduationCap, Layers, MapPin, Smartphone } from 'lucide-react';
+import { Braces, ChevronDown, BrainCircuit, Cloud, GraduationCap, Layers, MapPin, Smartphone } from 'lucide-react';
 import { monthsWorked } from '@/lib/experience';
 import Campus from './Campus';
 import Counter from './Counter';
+import './journey.css';
 
 export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
   const es = locale === 'es';
@@ -44,10 +45,23 @@ export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
       stack: 'TypeScript · Next.js · NestJS · Go · Flutter · MongoDB · Docker Swarm'
     }
   ];
-  const total = monthsWorked(jobs);
+  const now = new Date();
+  const total = monthsWorked(jobs, now);
   const years = Math.floor(total / 12);
   const months = total % 12;
   const format = new Intl.DateTimeFormat(es ? 'es-PE' : 'en-US', {month:'short', year:'numeric', timeZone:'UTC'});
+  const duration = new Intl.NumberFormat(es ? 'es-PE' : 'en-US', {
+    style: 'unit', unit: 'month', unitDisplay: 'long'
+  });
+  function jobDuration(count: number) {
+    return <div className="job-duration">
+      {duration.format(count)}
+      <span aria-hidden="true">
+        {Array.from({ length: count }, (_, index) =>
+          <i key={index} style={{ animationDelay: index * 28 + 'ms' }}/>)}
+      </span>
+    </div>;
+  }
   const date = (value: string) => format.format(new Date(value + '-01'));
   return <section id="experience">
     <div className="career">
@@ -59,11 +73,15 @@ export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
       </div>
       <ol className="dev-history">
         {jobs.map(({ Icon, ...job }) => <li key={job.start}>
-          <span className="career-mark" aria-hidden="true"><Icon size={20}/></span>
-          <div>
-            <h3>{job.company}</h3>
-            <span className="dates">{date(job.start)} – {job.end ? date(job.end) : (es ? 'Actualidad' : 'Present')}</span>
-          </div>
+          <details>
+            <summary>
+              <span className="career-mark" aria-hidden="true"><Icon size={20}/></span>
+              <h3>{job.company}</h3>
+              <span className="dates">{date(job.start)} – {job.end ? date(job.end) : (es ? 'Actualidad' : 'Present')}</span>
+              <ChevronDown aria-hidden="true" size={16}/>
+            </summary>
+            {jobDuration(monthsWorked([job], now))}
+          </details>
           <strong>{job.role}</strong>
           <p>{job.work}</p>
           <small>{job.stack}</small>
@@ -77,7 +95,7 @@ export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
         <p>{es ? 'Titulado en Ingeniería de Sistemas Computacionales' : 'Professional degree in Computer Systems Engineering'}</p>
         <span><MapPin size={16}/> Trujillo, {es ? 'Perú' : 'Peru'}</span>
       </div>
-      <Campus/>
+      <Campus es={es}/>
     </section>
   </section>;
 }
