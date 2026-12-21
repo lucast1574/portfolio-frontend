@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import { motion, useInView, type MotionStyle } from 'framer-motion';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, DollarSign } from 'lucide-react';
 import ProjectLinks from './ProjectLinks';
 import ProjectLogo from './ProjectLogo';
 import './project-art.css';
@@ -42,7 +42,10 @@ export default function ProjectCard({ project, dict, index, locale }: { project:
           {market && <svg viewBox="0 0 400 100" preserveAspectRatio="none">
             <path pathLength="100" d="M-5 80 36 62 54 69 90 41 112 57 142 36 191 65 228 51 262 67 309 23 340 38 406 5"/>
           </svg>}
-          <i/>
+          {project.slug === 'contahub' ? <>
+            <span className="ledger"><DollarSign size={24}/></span>
+            <span className="ledger credit"><DollarSign size={24}/></span>
+          </> : <i/>}
         </div>
         <span className="project-visual-index">{String(index + 1).padStart(2, '0')} / {project.year || (isGameServerExperiment ? 'LAB' : project.isMobile ? 'APP' : 'WEB')}</span>
         <ProjectLogo slug={project.slug} name={project.i18n.name} thumbnail={project.slug === 'nexode' ? '/projects/nexo.webp' : project.thumbnail} locale={locale} />

@@ -4,13 +4,13 @@
   position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
   mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent);
 }
-.project-art i,.project-art::before,.project-art svg { position:absolute; }
+.project-art i,.project-art::before,.project-art > svg { position:absolute; }
 .project-art i {
   width:144px; aspect-ratio:1; border-radius:50%; border:1px solid var(--ink);
   opacity:.38; --effect:revolve 14s linear;
 }
 .project-art i::after { content:""; position:absolute; left:50%; top:-3px; width:6px; height:6px; border-radius:50%; background:var(--ink); }
-.project-art svg { width:100%; height:65%; fill:none; stroke:var(--ink); opacity:.55; stroke-width:1.5; }
+.project-art > svg { width:100%; height:65%; fill:none; stroke:var(--ink); opacity:.55; stroke-width:1.5; }
 .project-art svg + i { display:none; }
 .project-art[data-project="nexode"] ~ .project-image { --move:leap 3.8s; }
 .project-art[data-project="sheeplink"] ~ .project-image { --move:leap 5.1s; }
@@ -48,7 +48,7 @@
 @media (prefers-reduced-motion:no-preference) {
   .project-art[data-visible="true"] ~ .project-image { animation:var(--move,hover-mark 4.8s) ease-in-out infinite; }
   .project-art[data-visible="true"] i,.project-art[data-visible="true"]::before { animation:var(--effect) infinite; }
-  .project-art[data-visible="true"] path { stroke-dasharray:100; animation:draw-market 6s ease-in-out infinite; }
+  .project-art[data-visible="true"] > svg path { stroke-dasharray:100; animation:draw-market 6s ease-in-out infinite; }
   @keyframes hover-mark { 50% { translate:0 -7px; rotate:4deg; } }
   @keyframes leap { 0%,100% { rotate:-4deg; } 40% { translate:0 -14px; rotate:8deg; } 74% { translate:0 8px; scale:1.05 .96; } }
   @keyframes landing-shadow { 40% { scale:.65; opacity:.45; } }
@@ -69,12 +69,19 @@
 .project-art[data-project="cateyes"] ~ .project-image { border-radius:50%; }
 
 .project-art[data-project="contahub"] { mask-image:none; }
-.project-art[data-project="contahub"] i { display:none; }
 .project-art[data-project="contahub"] ~ .project-image { border-radius:18%; }
-.project-art[data-project="contahub"]::before,
-.project-art[data-project="contahub"]::after {
-  content:""; position:absolute; width:min(16%,44px); aspect-ratio:4/9;
-  background:url('/projects/soles.svg') center/contain no-repeat;
+ .project-art .ledger { position:absolute; display:grid; justify-items:center; gap:6px; width:17%; left:8%; top:47%; color:var(--ink); }
+ .project-art .credit { left:auto; right:8%; top:29%; }
+ .project-art .ledger::after {
+    content:""; width:100%; height:12px; opacity:.55;
+    border-top:2px solid; background-repeat:no-repeat;
+    background-image:linear-gradient(currentColor 0 0),linear-gradient(currentColor 0 0);
+    background-size:65% 2px,100% 2px; background-position:left bottom,left 3px;
+  }
+@media (prefers-reduced-motion:no-preference) {
+    .project-art[data-visible="true"] .ledger { animation:post-entry 4s ease-in-out infinite; }
+    .project-art[data-visible="true"] .ledger::after { transform-origin:left; animation:write-row 4s ease-in-out infinite; }
+    .project-art[data-visible="true"] .credit, .project-art[data-visible="true"] .credit::after { animation-delay:-2s; }
+    @keyframes post-entry { 50% { transform:translateY(-10px); } }
+    @keyframes write-row { 0%,100% { scale:.45 1; opacity:.28; } 45%,75% { scale:1; opacity:.8; } }
 }
-.project-art[data-project="contahub"]::before { left:12%; bottom:12%; }
-.project-art[data-project="contahub"]::after { right:13%; bottom:44%; width:min(13%,36px); }
