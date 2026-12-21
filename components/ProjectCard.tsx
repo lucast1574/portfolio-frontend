@@ -10,13 +10,25 @@ import { parseProjectArticle, projectArticlePath, type ProjectLocale } from '@/l
 import type { Project } from '@/lib/types';
 import type { Dict } from '@/lib/locale';
 
+const localThumbnails: Record<string, string> = {
+  nexode: '/projects/nexo.webp',
+  contahub: '/projects/contahub.png',
+};
+
 export default function ProjectCard({ project, dict, index, locale }: { project: Project; dict: Dict; index: number; locale: ProjectLocale }) {
   const preview = useRef<HTMLDivElement>(null);
   const visible = useInView(preview);
+  const accounting = project.slug === 'contahub';
+  const tagline = accounting
+    ? (locale === 'es' ? 'Gestión de empresas para estudios contables en Perú' : 'Multi-company management for accounting firms in Peru')
+    : project.i18n.tagline;
   const market = ['fundedhero', 'fundedhero-futures', 'neurafunded', 'umbral'].includes(project.slug);
   const color = project.color || '#a9f04d';
   const style = { '--project-accent': color } as MotionStyle;
   const isGameServerExperiment = project.slug === 'game-server-experiments';
+  let category = project.isMobile ? 'APP + WEB' : 'DIGITAL PRODUCT';
+  if (isGameServerExperiment) category = 'OPEN SOURCE EXPERIMENT';
+  if (accounting) category = locale === 'es' ? 'CONTABILIDAD' : 'ACCOUNTING';
   const articlePath = parseProjectArticle(project.i18n.longDescription) ? projectArticlePath(locale, project.slug) : undefined;
   const href = project.links?.web;
   const VisualTag = href ? 'a' : 'div';
@@ -42,20 +54,24 @@ export default function ProjectCard({ project, dict, index, locale }: { project:
           {market && <svg viewBox="0 0 400 100" preserveAspectRatio="none">
             <path pathLength="100" d="M-5 80 36 62 54 69 90 41 112 57 142 36 191 65 228 51 262 67 309 23 340 38 406 5"/>
           </svg>}
-          {project.slug === 'contahub' ? <>
-            <span className="ledger"><DollarSign size={24}/></span>
-            <span className="ledger credit"><DollarSign size={24}/></span>
-          </> : <i/>}
+          {accounting ? (
+            <span className="balance-chart">
+              {[32, 53, 44, 72, 100].map((height, index) =>
+                <span key={height} style={{ height: height + '%', animationDelay: index * 140 + 'ms' }}>
+                  {height === 100 && <DollarSign size={19} strokeWidth={2}/>}
+                </span>)}
+            </span>
+          ) : <i/>}
         </div>
         <span className="project-visual-index">{String(index + 1).padStart(2, '0')} / {project.year || (isGameServerExperiment ? 'LAB' : project.isMobile ? 'APP' : 'WEB')}</span>
-        <ProjectLogo slug={project.slug} name={project.i18n.name} thumbnail={project.slug === 'nexode' ? '/projects/nexo.webp' : project.thumbnail} locale={locale} />
+        <ProjectLogo slug={project.slug} name={project.i18n.name} thumbnail={localThumbnails[project.slug] ?? project.thumbnail} locale={locale} />
         <span className="project-visual-corner" aria-hidden="true"><ArrowUpRight size={25} strokeWidth={1.4} /></span>
       </VisualTag>
 
       <div className="project-copy">
-        <div className="project-meta"><span className="project-meta-line" />{isGameServerExperiment ? 'OPEN SOURCE EXPERIMENT' : project.isMobile ? 'APP + WEB' : 'DIGITAL PRODUCT'} <span className="project-meta-separator">/</span> {String(index + 1).padStart(2, '0')}</div>
+        <div className="project-meta"><span className="project-meta-line" />{category} <span className="project-meta-separator">/</span> {String(index + 1).padStart(2, '0')}</div>
         <h3>{project.i18n.name}</h3>
-        {project.i18n.tagline && <p className="project-tagline">{project.i18n.tagline}</p>}
+        {tagline && <p className="project-tagline">{tagline}</p>}
         {(project.i18n.description || project.tech?.length > 0) && (
           <details className="project-details">
             <summary>{locale === 'es' ? 'Detalles y tecnologías' : 'Details and tech stack'} <ChevronDown size={16} aria-hidden="true"/></summary>

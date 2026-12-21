@@ -68,20 +68,31 @@
 }
 .project-art[data-project="cateyes"] ~ .project-image { border-radius:50%; }
 
-.project-art[data-project="contahub"] { mask-image:none; }
-.project-art[data-project="contahub"] ~ .project-image { border-radius:18%; }
- .project-art .ledger { position:absolute; display:grid; justify-items:center; gap:6px; width:17%; left:8%; top:47%; color:var(--ink); }
- .project-art .credit { left:auto; right:8%; top:29%; }
- .project-art .ledger::after {
-    content:""; width:100%; height:12px; opacity:.55;
-    border-top:2px solid; background-repeat:no-repeat;
-    background-image:linear-gradient(currentColor 0 0),linear-gradient(currentColor 0 0);
-    background-size:65% 2px,100% 2px; background-position:left bottom,left 3px;
-  }
+.project-art[data-project="contahub"] {
+  mask-image:none;
+  background:radial-gradient(ellipse at 28% 65%,#13666380,transparent 68%),linear-gradient(125deg,#112f39,#0b1722);
+}
+.project-art[data-project="contahub"] ~ .project-image {
+  position:absolute; left:17%; width:min(26%,68px); border-radius:21%;
+  --move:balance-lift 5s;
+}
+.project-art .balance-chart {
+  position:absolute; left:52%; bottom:35%; width:32%; height:30%;
+  display:flex; align-items:end; justify-content:space-between; color:#91f5d5;
+}
+.balance-chart > span {
+  position:relative; width:15%; border-radius:3px 3px 1px 1px;
+  background:linear-gradient(#57cfb9,#1c706e);
+}
+.balance-chart > span:last-child { background:linear-gradient(#abffe1,#37b89c); }
+.project-art .balance-chart svg { position:absolute; bottom:calc(100% + 4px); left:50%; translate:-50% 0; }
+@media (max-width:999px) {
+  .project-art[data-project="contahub"] ~ .project-visual-corner { bottom:10px; right:10px; width:38px; height:38px; }
+}
 @media (prefers-reduced-motion:no-preference) {
-    .project-art[data-visible="true"] .ledger { animation:post-entry 4s ease-in-out infinite; }
-    .project-art[data-visible="true"] .ledger::after { transform-origin:left; animation:write-row 4s ease-in-out infinite; }
-    .project-art[data-visible="true"] .credit, .project-art[data-visible="true"] .credit::after { animation-delay:-2s; }
-    @keyframes post-entry { 50% { transform:translateY(-10px); } }
-    @keyframes write-row { 0%,100% { scale:.45 1; opacity:.28; } 45%,75% { scale:1; opacity:.8; } }
+  .project-art[data-visible="true"] .balance-chart > span:not(:last-child) {
+    transform-origin:bottom; animation:balance-bars 4s ease-in-out infinite;
+  }
+  @keyframes balance-bars { 0%,70%,100% { transform:scaleY(1); } 35% { transform:scaleY(.52); } }
+  @keyframes balance-lift { 50% { translate:0 -4px; } }
 }
