@@ -96,3 +96,17 @@
   @keyframes balance-bars { 0%,70%,100% { transform:scaleY(1); } 35% { transform:scaleY(.52); } }
   @keyframes balance-lift { 50% { translate:0 -4px; } }
 }
+
+.project-art[data-project="alternative"] {
+  mask-image:none;
+  background:linear-gradient(130deg,#19191b 54%,#ff6527 54%);
+}
+.project-art[data-project="alternative"] i { display:none; }
+.project-art[data-project="alternative"]::before {
+  content:""; inset:0 -55%; transform:skewX(-40deg);
+  background:repeating-linear-gradient(90deg,transparent 0 19px,#ffffff30 19px 21px);
+  --effect:alt-stripes 4s linear;
+}
+.project-art[data-project="alternative"] ~ .project-image { border-radius:18%; --move:balance-lift 4s; }
+.project-art[data-project="alternative"] ~ .project-visual-corner { color:#171719; border-color:currentColor; }
+@keyframes alt-stripes { to { translate:21px 0; } }
