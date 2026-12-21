@@ -67,3 +67,14 @@
   --effect:revolve 36s linear;
 }
 .project-art[data-project="cateyes"] ~ .project-image { border-radius:50%; }
+
+.project-art[data-project="contahub"] { mask-image:none; }
+.project-art[data-project="contahub"] i { display:none; }
+.project-art[data-project="contahub"] ~ .project-image { border-radius:18%; }
+.project-art[data-project="contahub"]::before,
+.project-art[data-project="contahub"]::after {
+  content:""; position:absolute; width:min(16%,44px); aspect-ratio:4/9;
+  background:url('/projects/soles.svg') center/contain no-repeat;
+}
+.project-art[data-project="contahub"]::before { left:12%; bottom:12%; }
+.project-art[data-project="contahub"]::after { right:13%; bottom:44%; width:min(13%,36px); }
