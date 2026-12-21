@@ -1,4 +1,4 @@
-import { withCaseStudy } from '@/lib/project-content';
+import { orderProjects } from '@/lib/project-content';
 import { gql } from '@/lib/gql';
 import { getPublicProfile } from '@/lib/github-profile';
 import { unstable_cache } from 'next/cache';
@@ -8,7 +8,7 @@ const projectIds = unstable_cache(async (locale: 'es' | 'en') => {
     'query Published($locale: String!) { projects(locale: $locale, includeHidden: false) { id slug } }',
     { locale }
   );
-  return withCaseStudy(data.projects, locale).map(p => p.id);
+  return orderProjects(data.projects, locale).map(p => p.id);
 }, ['published-projects'], { revalidate: 20 });
 
 export async function GET(request: Request) {

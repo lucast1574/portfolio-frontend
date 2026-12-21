@@ -5,15 +5,21 @@ import { parseProjectArticle, type ProjectLocale } from '@/lib/project-article';
 import type { Project } from '@/lib/types';
 
 // Keep the live ID feed in the same order as the public catalog.
-export function withCaseStudy<T extends Pick<Project, 'slug' | 'id'>>(projects: T[], locale: ProjectLocale) {
+export function orderProjects<T extends Pick<Project, 'slug' | 'id'>>(projects: T[], locale: ProjectLocale) {
   const study = cateyes(locale);
-  const others = projects.filter(project => project.slug !== study.slug);
-  const index = study.order - 1;
-  return [...others.slice(0, index), study, ...others.slice(index)];
+  const ordered: (T | Project)[] = projects.filter(project => project.slug !== study.slug);
+  const contaHub = ordered.findIndex(project => project.slug === 'contahub');
+  if (contaHub > 2) {
+    const [project] = ordered.splice(contaHub, 1);
+    ordered.splice(2, 0, project);
+  }
+  const veca = ordered.findIndex(project => project.slug === 'vidrios-veca');
+  ordered.splice(veca < 0 ? ordered.length : veca + 1, 0, study);
+  return ordered;
 }
 
 export function fetchProjects(locale: ProjectLocale) {
-  return gql().request<{ projects: Project[] }>(PROJECTS_QUERY, { locale }).then(({ projects }) => withCaseStudy(projects, locale));
+  return gql().request<{ projects: Project[] }>(PROJECTS_QUERY, { locale }).then(({ projects }) => orderProjects(projects, locale));
 }
 
 async function fetchProject(slug: string, locale: ProjectLocale) {
