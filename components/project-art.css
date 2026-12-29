@@ -110,3 +110,15 @@
 .project-art[data-project="alternative"] ~ .project-image { border-radius:18%; --move:balance-lift 4s; }
 .project-art[data-project="alternative"] ~ .project-visual-corner { color:#171719; border-color:currentColor; }
 @keyframes alt-stripes { to { translate:21px 0; } }
+
+.project-art[data-project="pearpetuals"] { mask-image:none; background:#101410; }
+.project-art[data-project="pearpetuals"] i { display:none; }
+.project-art[data-project="pearpetuals"]::before {
+  content:""; width:100%; height:64%; opacity:.65;
+  background:url('/projects/pearpetuals-candles.svg') center/100% 100% no-repeat;
+}
+.project-art[data-project="pearpetuals"] ~ .project-image { width:30%; --move:balance-lift 5s; }
+@media (prefers-reduced-motion:no-preference) {
+  .project-art[data-project="pearpetuals"][data-visible="true"]::before { animation:reveal-candles 1.6s ease-out; }
+  @keyframes reveal-candles { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+}

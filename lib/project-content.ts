@@ -1,3 +1,4 @@
+import { pearpetuals } from './pearpetuals';
 import { alternative } from './alternative';
 import { cateyes } from './cateyes';
 import { cache } from 'react';
@@ -6,6 +7,7 @@ import { parseProjectArticle, type ProjectLocale } from '@/lib/project-article';
 import type { Project } from '@/lib/types';
 
 const caseStudies = new Map([
+  ['pearpetuals', pearpetuals],
   ['alternative', alternative],
   ['cateyes', cateyes],
 ]);
@@ -18,8 +20,9 @@ export function orderProjects<T extends Pick<Project, 'slug' | 'id'>>(projects: 
     const [project] = ordered.splice(contaHub, 1);
     ordered.splice(2, 0, project);
   }
-  const store = alternative(locale);
-  ordered.splice(store.order - 1, 0, store);
+  for (const study of [pearpetuals(locale), alternative(locale)]) {
+    ordered.splice(study.order - 1, 0, study);
+  }
   const veca = ordered.findIndex(project => project.slug === 'vidrios-veca');
   ordered.splice(veca < 0 ? ordered.length : veca + 1, 0, cateyes(locale));
   return ordered;

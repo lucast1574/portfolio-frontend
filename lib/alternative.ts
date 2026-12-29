@@ -53,7 +53,7 @@ The React storefront and Next.js API share the selling rules. PostgreSQL stores 
 
 export function alternative(locale: ProjectLocale): Project {
   return {
-    id: 'alternative', slug: 'alternative', order: 4, featured: false, visible: true,
+    id: 'alternative', slug: 'alternative', order: 5, featured: false, visible: true,
     color: '#ff6527', i18n: { name: 'Alternative', ...copy[locale] },
     links: { web: 'https://alternative.lat/' }, tech: ['Next.js', 'React', 'PostgreSQL'],
     repos: [], isMobile: false,
