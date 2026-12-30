@@ -48,8 +48,8 @@ export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
       start: '2022-01', end: '2024-02', Icon: Cloud,
       role: es ? 'Desarrollador full stack y móvil' : 'Full-stack and mobile developer',
       work: es
-        ? 'Desarrollé Nexode para desplegar aplicaciones y bases de datos. Implementé el registro de asistencia en SheepLink, la confirmación de invitados en The Date y las alertas por zona en Harkai. También trabajé en plataformas de trading simulado como Pearpetuals, NeuraFunded, FundedHero y FundedHero Futures.'
-        : 'I built Nexode to deploy applications and databases. I implemented attendance tracking in SheepLink, guest RSVPs in The Date and location-based alerts in Harkai. I also worked on simulated trading platforms including Pearpetuals, NeuraFunded, FundedHero and FundedHero Futures.',
+        ? 'Desarrollé Nexode para desplegar aplicaciones y bases de datos. Trabajé en The Date y Save the Date, dos plataformas web de invitaciones inteligentes, y en SheepLink, un CRM para la gestión de iglesias. Implementé alertas por zona en Harkai y desarrollé funciones de trading simulado para Pearpetuals, NeuraFunded, FundedHero y FundedHero Futures.'
+        : 'I built Nexode to deploy applications and databases. I worked on The Date and Save the Date, two web platforms for smart invitations, and on SheepLink, a CRM for church management. I implemented location-based alerts in Harkai and built simulated trading features for Pearpetuals, NeuraFunded, FundedHero and FundedHero Futures.',
       stack: 'TypeScript · Next.js · NestJS · Go · Flutter · Svelte · PostgreSQL · MongoDB · Docker Swarm'
     }
   ];
