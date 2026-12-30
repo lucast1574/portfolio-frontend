@@ -48,8 +48,8 @@ export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
       start: '2022-01', end: '2024-02', Icon: Cloud,
       role: es ? 'Desarrollador full stack y móvil' : 'Full-stack and mobile developer',
       work: es
-        ? 'Desarrollé Nexode y las API de Mapora y Vitruko. Implementé funciones de trading simulado en Pearpetuals, NeuraFunded, FundedHero y FundedHero Futures. Trabajé en asistencia, invitaciones y alertas para SheepLink, The Date, Save the Date y Harkai. Integré procesos contables en ContaHub y API SUNAT, diseñé perfiles de pago en Umbral y desarrollé sitios web para Alternative, CATEYES y Vidrios VECA.'
-        : 'I built Nexode and the APIs for Mapora and Vitruko. I developed simulated trading features for Pearpetuals, NeuraFunded, FundedHero and FundedHero Futures. I worked on attendance, invitations and alerts for SheepLink, The Date, Save the Date and Harkai. I integrated accounting workflows in ContaHub and API SUNAT, designed repayment profiles for Umbral and built websites for Alternative, CATEYES and Vidrios VECA.',
+        ? 'Desarrollé Nexode para desplegar aplicaciones y bases de datos. Implementé el registro de asistencia en SheepLink, la confirmación de invitados en The Date y las alertas por zona en Harkai. También trabajé en plataformas de trading simulado como Pearpetuals, NeuraFunded, FundedHero y FundedHero Futures.'
+        : 'I built Nexode to deploy applications and databases. I implemented attendance tracking in SheepLink, guest RSVPs in The Date and location-based alerts in Harkai. I also worked on simulated trading platforms including Pearpetuals, NeuraFunded, FundedHero and FundedHero Futures.',
       stack: 'TypeScript · Next.js · NestJS · Go · Flutter · Svelte · PostgreSQL · MongoDB · Docker Swarm'
     }
   ];
