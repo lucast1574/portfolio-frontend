@@ -2,7 +2,8 @@ import BrandEntrance from './BrandEntrance';
 import { fetchPortfolio } from '@/lib/portfolio';
 import { messages } from '@/lib/locale';
 import Hero from './Hero';
-import ProjectCard from './ProjectCard';
+import ProjectGallery from './ProjectGallery';
+import FloatingCv from './FloatingCv';
 import Footer from './Footer';
 import Konami from './Konami';
 import { getPublicProfile } from '@/lib/github-profile';
@@ -27,13 +28,12 @@ export default async function Portfolio({ locale }: { locale: "es" | "en" }) {
       {projects.length > 0 && (
         <section id="work" className="work-section">
           <h2 className="dev-heading">{dict.projects} <span>{projects.length}</span></h2>
-          <div id="all-projects" className="project-list">
-            {projects.map((p, i) => <ProjectCard key={p.id} project={p} dict={dict} index={i} locale={locale} />)}
-          </div>
+          <ProjectGallery projects={projects} dict={dict} locale={locale} />
         </section>
       )}
 
       <CreatorChannel locale={locale} />
+      <FloatingCv locale={locale} />
       <Footer dict={dict} site={site} locale={locale} />
     </main>
   );

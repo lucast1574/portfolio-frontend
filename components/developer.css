@@ -120,9 +120,6 @@
   .developer .project-store-link svg:last-child,.developer .project-store-platform { display:none; }
   .developer .project-store-label { font-size:12px; }
 }
-@media screen and (min-width:1200px) {
-  .developer .project-list { grid-template-columns:repeat(4,minmax(0,1fr)); }
-}
 .developer .creator-section { padding:48px 0; gap:36px; }
 .developer .contact-section { padding:52px 4%; background:var(--panel); }
 .developer .contact-inner { max-width:1216px; }
@@ -278,3 +275,15 @@
   .campus { display:none; }
   .education h3 { font-weight:700; }
 }
+
+.gallery-toggle,.floating-cv {
+  display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px;
+  padding:10px 18px; font-size:15px; font-weight:700; border-radius:6px;
+}
+.gallery-toggle { margin:28px auto 0; border:1px solid var(--line); color:var(--lime); }
+.gallery-toggle:is(:hover,:focus-visible) { background:var(--panel); border-color:var(--lime); }
+.floating-cv {
+  position:fixed; z-index:30; right:clamp(16px,3vw,44px);
+  bottom:calc(16px + env(safe-area-inset-bottom)); box-shadow:0 5px 18px #0005;
+}
+@media print { .gallery-toggle,.floating-cv { display:none; } }

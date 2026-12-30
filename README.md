@@ -29,3 +29,7 @@ redes y datos estructurados. La sección no carga reproductores de terceros.
 `portfolio-motion.css` define trayectorias orbitales y un control para pausar;
 el contenido principal permanece visible sin JavaScript y el modo de movimiento
 reducido desactiva las animaciones decorativas. Siempre SVG, nunca emojis.
+
+## Licencia
+
+El código fuente propio se distribuye bajo la [licencia MIT](LICENSE). Quedan fuera de esta licencia las marcas, los logotipos, las fotografías, las capturas de pantalla y los documentos personales, incluidos los CV y las cartas de presentación. Los materiales de terceros conservan sus respectivas licencias.
