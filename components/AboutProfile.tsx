@@ -1,6 +1,5 @@
 import { Braces, ChevronDown, BrainCircuit, Cloud, GraduationCap, Layers, MapPin, Smartphone } from 'lucide-react';
 import { monthsWorked } from '@/lib/experience';
-import { projectArticlePath } from '@/lib/project-article';
 import Campus from './Campus';
 import Counter from './Counter';
 import './journey.css';
@@ -49,59 +48,9 @@ export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
       start: '2022-01', end: '2024-02', Icon: Cloud,
       role: es ? 'Desarrollador full stack y móvil' : 'Full-stack and mobile developer',
       work: es
-        ? 'Desarrollé servicios en la nube, plataformas de trading simulado y aplicaciones móviles. Entre los proyectos de Neopatron están Nexode, Pearpetuals, NeuraFunded, FundedHero y FundedHero Futures.'
-        : 'I built cloud services, simulated trading platforms and mobile apps. Neopatron projects include Nexode, Pearpetuals, NeuraFunded, FundedHero and FundedHero Futures.',
-      stack: 'TypeScript · Next.js · NestJS · Go · Flutter · Svelte · PostgreSQL · MongoDB · Docker Swarm',
-      projects: [
-        {
-          name: 'Nexode', year: 2026, slug: 'nexode',
-          description: es
-            ? 'Diseñé una plataforma para desplegar aplicaciones y bases de datos con Docker Swarm. En Nexode Orbit integré respuestas de Claude y Gemini en tiempo real y la recuperación del chat tras una desconexión.'
-            : 'I built a platform for deploying applications and databases with Docker Swarm. In Nexode Orbit, I integrated live Claude and Gemini responses and restored active chats after disconnects.'
-        },
-        {
-          name: 'Pearpetuals', slug: 'pearpetuals',
-          description: es
-            ? 'Construí los paneles de simulación para traders y administradores en Svelte. Una API en Go guarda los saldos, límites de pérdida y consultas de soporte en PostgreSQL y separa los datos de cada visitante.'
-            : 'I built the trader and admin dashboards for a trading simulation in Svelte. A Go API stores balances, loss limits and support tickets in PostgreSQL and keeps each visitor’s data separate.'
-        },
-        {
-          name: 'NeuraFunded', year: 2026, slug: 'neurafunded',
-          description: es
-            ? 'Implementé en Go las reglas de cada fase de evaluación y probé los cambios de objetivos y límites de pérdida. Conecté el pago de invitado en el entorno de pruebas de NMI con el piloto de Volumetrica.'
-            : 'I implemented evaluation rules in Go and tested how targets and loss limits change between phases. I connected guest checkout in the NMI sandbox to the Volumetrica pilot.'
-        },
-        {
-          name: 'FundedHero', year: 2026, slug: 'fundedhero',
-          description: es
-            ? 'Creé un comparador de planes de CFD para móviles que muestra objetivos por fase, límites de pérdida y descuentos. Añadí un cuestionario para recomendar un plan según las respuestas del usuario.'
-            : 'I built a mobile CFD plan comparison tool showing targets by phase, loss limits and discounts. I added a questionnaire that recommends a plan based on the trader’s answers.'
-        },
-        {
-          name: 'FundedHero Futures', year: 2026, slug: 'fundedhero-futures',
-          description: es
-            ? 'Diseñé una vista para comparar las reglas de evaluación y de cuenta financiada sin perder el plan ni el tamaño de cuenta seleccionados. El usuario puede revisar los límites de contratos y pérdidas en cada etapa.'
-            : 'I built a view that lets futures traders compare evaluation and funded account rules while keeping the same plan and account size selected. Traders can check contract and loss limits at each stage.'
-        },
-        {
-          name: 'SheepLink', year: 2026, slug: 'sheeplink',
-          description: es
-            ? 'Implementé el registro de asistencia y la respuesta a turnos de voluntariado en Flutter.'
-            : 'I built attendance tracking and volunteer shift responses in Flutter.'
-        },
-        {
-          name: 'The Date', year: 2026, slug: 'the-date',
-          description: es
-            ? 'Desarrollé la confirmación de asistencia y sincronicé el estado de las conversaciones entre la app y la bandeja web.'
-            : 'I built guest RSVPs and synchronized conversation status between the app and web inbox.'
-        },
-        {
-          name: 'Harkai', year: 2026, slug: 'harkai',
-          description: es
-            ? 'Implementé reportes geolocalizados y alertas por zona en Flutter. El usuario decide si publica su teléfono al enviar un reporte.'
-            : 'I built location-based reporting and area alerts in Flutter. Users can choose whether to share a phone number with a report.'
-        }
-      ]
+        ? 'Desarrollé Nexode y las API de Mapora y Vitruko. Implementé funciones de trading simulado en Pearpetuals, NeuraFunded, FundedHero y FundedHero Futures. Trabajé en asistencia, invitaciones y alertas para SheepLink, The Date, Save the Date y Harkai. Integré procesos contables en ContaHub y API SUNAT, diseñé perfiles de pago en Umbral y desarrollé sitios web para Alternative, CATEYES y Vidrios VECA.'
+        : 'I built Nexode and the APIs for Mapora and Vitruko. I developed simulated trading features for Pearpetuals, NeuraFunded, FundedHero and FundedHero Futures. I worked on attendance, invitations and alerts for SheepLink, The Date, Save the Date and Harkai. I integrated accounting workflows in ContaHub and API SUNAT, designed repayment profiles for Umbral and built websites for Alternative, CATEYES and Vidrios VECA.',
+      stack: 'TypeScript · Next.js · NestJS · Go · Flutter · Svelte · PostgreSQL · MongoDB · Docker Swarm'
     }
   ];
   const now = new Date();
@@ -140,13 +89,6 @@ export default function AboutProfile({ locale }: { locale: 'es' | 'en' }) {
               <ChevronDown aria-hidden="true" size={16}/>
             </summary>
             {jobDuration(monthsWorked([job], now))}
-            {job.projects && <div className="career-projects">
-              {job.projects.map(project => <div key={project.slug}>
-                <a href={projectArticlePath(locale, project.slug)}>{project.name}</a>
-                {project.year && <small> · {project.year}</small>}
-                <p>{project.description}</p>
-              </div>)}
-            </div>}
           </details>
           <strong>{job.role}</strong>
           <p>{job.work}</p>
