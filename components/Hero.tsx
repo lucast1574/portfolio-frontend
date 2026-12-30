@@ -36,7 +36,9 @@ export default function Hero({ site, dict, locale, profile, projectIds }: Props)
           <Image className="dev-photo" priority unoptimized src="/lucas-santillan.jpg" alt="Lucas Santillan" width={480} height={480} />
         </div>
         <div className="readme-content">
-          <p>{site.profile.bio || (es ? 'En Leasy conecté las visitas de campo con el panel de operaciones. En Nexode desarrollé herramientas para desplegar aplicaciones y seguir su estado desde el móvil.' : 'At Leasy, I connected field visits to the operations dashboard. At Nexode, I built tools to deploy applications and track them from a phone.')}</p>
+          <p>{site.profile.bio || (es
+            ? 'Desarrollo aplicaciones web y móviles. Diseño las API y las bases de datos, construyo las interfaces y me encargo del despliegue de los servicios y la publicación de las apps.'
+            : 'I build web and mobile applications. I design APIs and databases, develop interfaces, deploy backend services and publish apps for iOS and Android.')}</p>
           <p className="job-status"><span/>{es ? 'Busco un puesto a tiempo completo' : 'Open to full-time roles'}</p>
           {site.workingOn && <p>{dict.workingOn} · {site.workingOn.title}</p>}
         </div>

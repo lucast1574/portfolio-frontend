@@ -39,3 +39,8 @@
 @media print {
   .campus-scene,.job-duration,.dev-history summary > svg { display:none; }
 }
+
+.career-projects { display:grid; gap:16px; margin-block:20px 24px; }
+.career-projects a { color:var(--lime); font-weight:600; text-underline-offset:4px; }
+.career-projects a:is(:hover,:focus-visible) { outline:none; text-decoration:underline; }
+.career-projects p { margin:4px 0 0; }
