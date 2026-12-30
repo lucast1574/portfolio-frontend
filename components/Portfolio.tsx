@@ -34,7 +34,7 @@ export default async function Portfolio({ locale }: { locale: "es" | "en" }) {
       )}
 
       <CreatorChannel locale={locale} />
-      <Footer dict={dict} site={site} />
+      <Footer dict={dict} site={site} locale={locale} />
     </main>
   );
 }

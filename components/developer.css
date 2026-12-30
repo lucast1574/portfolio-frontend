@@ -31,6 +31,9 @@
 .job-status span { background:currentColor; width:7px; height:7px; border-radius:50%; }
 .dev-actions { flex-wrap:wrap; gap:16px; }
 .dev-actions > :is(a,button) { justify-content:center; font-weight:700; padding:14px 22px; border-radius:5px; font-size:15px; min-height:48px; }
+.dev-profile .dev-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:520px; }
+.dev-profile .dev-actions > :is(a,button) { padding-inline:10px; }
+.dev-actions > a:focus-visible { outline:none; text-decoration:underline; text-underline-offset:4px; }
 .cv-button { color:#080c12; background:var(--lime); }
 .cv-button:hover { background:#dcffa6; }
 .dev-contact,.cv-download { border:1px solid #56616a; }
@@ -196,7 +199,8 @@
   .dev-header sup { display:none; }
   .signature h1 { margin-top:16px; }
   .dev-actions > :is(a,button) { font-size:14px; flex:auto; padding:12px 8px; }
-  .dev-actions > .dev-contact { flex-basis:100%; }
+  .dev-profile .dev-actions { display:flex; }
+  .dev-actions > :is(.dev-contact,.letter-download) { flex-basis:100%; }
   .dev-links { gap:14px; }
   .job-status { font-size:12px; }
   .language-bars { grid-template-columns:repeat(2,1fr); }

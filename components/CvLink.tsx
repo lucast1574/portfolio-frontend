@@ -12,5 +12,9 @@ export default function CvLink({ locale }: { locale: 'es' | 'en' }) {
     <a className="cv-download" href={href} download>
       <Download size={17} aria-hidden="true"/>{es ? 'Descargar CV' : 'Download CV'}
     </a>
+    <a className="cv-download letter-download" href={`/Lucas-Santillan-cover-letter-${locale}.pdf`} download
+      aria-label={es ? 'Descargar carta de presentación (PDF)' : 'Download cover letter (PDF)'}>
+      <Download size={17} aria-hidden="true"/>{es ? 'Descargar carta' : 'Download cover letter'}
+    </a>
   </>;
 }

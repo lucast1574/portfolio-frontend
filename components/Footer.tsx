@@ -7,8 +7,8 @@ import { LINKEDIN_URL } from '@/lib/social';
 import type { Dict } from '@/lib/locale';
 import type { SiteConfig } from '@/lib/types';
 
-export default function Footer({ dict, site }: { dict: Dict; site: SiteConfig }) {
-  const isSpanish = dict.selected === 'Trabajo seleccionado';
+export default function Footer({ dict, site, locale }: { dict: Dict; site: SiteConfig; locale: 'es' | 'en' }) {
+  const isSpanish = locale === 'es';
   return (
     <>
       <section id="contact" className="contact-section">
@@ -18,7 +18,7 @@ export default function Footer({ dict, site }: { dict: Dict; site: SiteConfig })
           <p>{isSpanish ? 'Me interesan puestos de desarrollo full stack o móvil a tiempo completo.' : 'I’m looking for a full-time role in full-stack or mobile development.'}</p>
           <div className="dev-actions">
             <ContactModal dict={dict} site={site} className="dev-contact">{isSpanish ? 'Envíame un mensaje' : 'Send me a message'} <ArrowUpRight size={18} /></ContactModal>
-            <CvLink locale={isSpanish ? 'es' : 'en'}/>
+            <CvLink locale={locale}/>
           </div>
           <div className="contact-alternatives">
             <span>{isSpanish ? 'También podemos conectar en' : 'You can also find me on'}</span>
